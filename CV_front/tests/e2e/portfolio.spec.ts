@@ -18,7 +18,7 @@ test("project filtering and keyboard tabs preserve dialog focus", async ({ page 
   await web.click();
   await expect(web).toHaveAttribute("aria-pressed", "true");
   const choices = page.getByRole("group", { name: "Choose a project" });
-  await expect(choices.getByRole("button", { name: /Excel Workbook/ })).toHaveCount(0);
+  await expect(choices.getByRole("button", { name: /^Excel Arranger/ })).toHaveCount(0);
   const skilldis = choices.getByRole("button", { name: /^SkillDis/ });
   await skilldis.click();
   await expect(skilldis).toHaveAttribute("aria-pressed", "true");
@@ -37,6 +37,29 @@ test("project filtering and keyboard tabs preserve dialog focus", async ({ page 
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
   await expect(trigger).toBeFocused();
+});
+
+test("Excel Arranger shows its app icon and Windows download in both project views", async ({ page }) => {
+  const downloadUrl = "https://github.com/jaesmade/Python-Excel-Workbook-Separator-Uniter/releases/latest/download/Excel.Arranger.exe";
+  const downloadName = "Excel Arranger: Download for Windows";
+  const iconPath = /\/excel-arranger-mark\.webp$/;
+
+  await page.goto("/#portfolio");
+  const choice = page.getByRole("group", { name: "Choose a project" }).getByRole("button", { name: /^Excel Arranger/ });
+  await expect(choice.locator("img.project-brand-icon")).toHaveAttribute("src", iconPath);
+  await choice.click();
+
+  const preview = page.getByRole("region", { name: "Excel Arranger" });
+  const previewIcon = preview.locator("img.project-brand-icon");
+  await expect(previewIcon).toHaveAttribute("src", iconPath);
+  await expect.poll(() => previewIcon.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(preview.getByRole("link", { name: downloadName })).toHaveAttribute("href", downloadUrl);
+  await preview.getByRole("button", { name: "View project: Excel Arranger" }).click();
+
+  const dialog = page.getByRole("dialog", { name: "Excel Arranger" });
+  await expect(dialog.locator("img.project-brand-icon")).toHaveAttribute("src", iconPath);
+  await dialog.getByRole("tab", { name: "Details & links" }).click();
+  await expect(dialog.getByRole("link", { name: downloadName })).toHaveAttribute("href", downloadUrl);
 });
 
 test("keyboard gallery navigation and nested viewer restore focus", async ({ page }) => {

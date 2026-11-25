@@ -16,7 +16,6 @@ const projectCategories = ["All", "Web", "Automation", "AI / Data", "Systems"].f
   (category) => category === "All" || projects.some((project) => project.category === category),
 );
 const projectIcons: Record<string, string> = {
-  "Excel Workbook Splitter & Merger": "spreadsheet",
   SkillDis: "people",
   "Municipal Siniloan Website": "web",
 };
@@ -39,7 +38,6 @@ function Icon({ name }: { name: string }) {
     folder: "M3 5h5V4h4v2h9v14H3ZM3 9h18",
     resume: "M14 2H5v20h14V7ZM14 2v6h5M8 12h8M8 16h8",
     download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
-    spreadsheet: "M4 3h16v18H4ZM4 8h16M4 13h16M4 18h16M10 8v13M15 8v13",
     certificate: "M4 3h16v14H4ZM8 7h8M8 11h3M14 15l-2 7 4-2 4 2-2-7M19 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
     contact: "M3 5h18v14H3ZM3 5l9 8 9-8",
     close: "M5 5l14 14M19 5 5 19",

@@ -126,33 +126,41 @@ export type Project = {
 // Optional repository counts appear in the project summary. Never invent links.
 export const projects: Project[] = [
   {
-    title: "Excel Workbook Splitter & Merger",
+    title: "Excel Arranger",
     image: "projects/excel-workbook-splitter/01-workbook-splitter.webp",
-    imageAlt: "Excel Splitter & Merger desktop app showing file selection, grouping columns, and workbook generation",
+    imageAlt: "Excel Arranger workspace showing imported workbooks, grouping columns, and detected groups",
+    icon: "projects/excel-workbook-splitter/excel-arranger-mark.webp",
     category: "Systems",
     description:
-      "A Python desktop tool that combines Excel and CSV files, then splits records into worksheets by one or more grouping columns. Preview, sort, and select groups before saving the result.",
-    approach: "CustomTkinter provides the desktop interface. pandas combines tabular data, while openpyxl, xlrd, and xlwt handle Excel formats. Workbook processing runs on a background thread to keep the interface responsive.",
+      "A Windows desktop app that combines Excel and CSV files and groups records into worksheets. Review spelling variants and duplicate records, then preview the output before exporting.",
+    approach: "CustomTkinter provides the desktop interface. pandas handles tabular data, while openpyxl, xlrd, and xlwt handle Excel formats. The app streams large XLSX exports to reduce memory use.",
     tech: ["Python", "CustomTkinter", "pandas", "openpyxl", "xlrd", "xlwt"],
     repository: { url: "https://github.com/jaesmade/Python-Excel-Workbook-Separator-Uniter" },
     download: {
-      url: "https://github.com/jaesmade/Python-Excel-Workbook-Separator-Uniter/releases/download/excel/main.exe",
+      url: "https://github.com/jaesmade/Python-Excel-Workbook-Separator-Uniter/releases/latest/download/Excel.Arranger.exe",
       label: "Download for Windows",
     },
     details: [
       {
         heading: "Split and combine workbooks",
-        body: "Select Excel workbooks (.xlsx, .xlsm, or .xls) and CSV files, then choose a worksheet or All sheets. The app groups matching rows into separate worksheets in a new workbook.",
+        body: "Load Excel workbooks (.xlsx, .xlsm, or .xls) and CSV files, then choose a worksheet or All sheets. Group rows by one or more columns and choose which groups to export as worksheets.",
         items: [
-          "Group by a single column or a combination of columns.",
-          "Combine worksheets across files, matching headers even when their order differs.",
-          "Preview detected groups, sort alphabetically or by record count, and exclude groups before exporting.",
-          "Retain source rows and headers, leave missing columns blank, and sanitize output sheet names for Excel.",
+          "Match headers across files even when column order differs, and leave missing values blank.",
+          "Combine matching groups across sources or keep each source worksheet’s groups separate.",
+          "Sort groups by name or row count and preview their output worksheets before saving.",
         ],
       },
       {
+        heading: "Review records before exporting",
+        body: "Review suggested spelling matches, reuse saved choices, or merge grouping values by hand. Choose whether to apply the preferred spelling to the exported cells. Duplicate record review shows matches and their source rows for inspection.",
+      },
+      {
+        heading: "Excel export",
+        body: "XLSX exports include styled, filterable Excel tables with frozen headers and fitted columns. For input sheets with formulas, make a values-only copy before importing.",
+      },
+      {
         heading: "Windows download",
-        body: "Download for Windows retrieves main.exe directly from the repository's App v1.01 release. The repository contains the current Python source and setup instructions.",
+        body: "Open the downloaded Excel.Arranger.exe to run the app. The download link follows the latest GitHub release.",
       },
       {
         heading: "Run from source",
@@ -164,7 +172,6 @@ export const projects: Project[] = [
           "Start the desktop application with Python.",
         ],
         code: "python -m pip install -r requirements.txt\npython main.py",
-        after: "After selecting the files, worksheet, and grouping columns, generate the workbook and choose its destination in the Save As dialog.",
       },
     ],
   },
