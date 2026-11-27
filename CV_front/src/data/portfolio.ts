@@ -428,6 +428,40 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Siniloan Enterprise Data Management",
+    image: "projects/siniloan-data-management/01-guest-landing.webp",
+    imageAlt: "Siniloan Enterprise Data Management guest page with options to request data or an interview",
+    screenshots: [
+      { src: "projects/siniloan-data-management/01-guest-landing.webp", alt: "Siniloan Enterprise Data Management guest page with options to request data or an interview", caption: "Guest landing page" },
+      { src: "projects/siniloan-data-management/02-data-request.webp", alt: "Blank municipal data request form with requester details, purpose, and attachment fields", caption: "Data request form" },
+    ],
+    category: "Web",
+    description:
+      "A municipal data management app for reviewing data and interview requests, managing TUPAD beneficiary records, and tracking access and record changes.",
+    role: "Full-stack development",
+    contribution: "I built the separate data and interview request workflows, the TUPAD beneficiary module, and spreadsheet import previews with validation and duplicate detection.",
+    approach: "A Next.js interface uses Supabase Auth for sign-in and PostgreSQL row-level security to enforce access by role and dataset.",
+    tech: ["Next.js", "TypeScript", "Supabase", "React", "PostgreSQL", "ExcelJS"],
+    details: [
+      {
+        heading: "Data and interview requests",
+        body: "Guests use separate forms to request data or an interview. The Data Privacy Officer reviews each request type in its own queue and tracks decisions and releases in a shared register.",
+      },
+      {
+        heading: "TUPAD beneficiary records",
+        body: "Authorized staff can search imported beneficiary records, filter by barangay and beneficiary type, and review the original workbook fields.",
+      },
+      {
+        heading: "Spreadsheet imports",
+        body: "CSV and XLSX imports flag invalid rows and possible duplicates before records are saved. Imports submitted by designated office representatives require Data Privacy Officer approval.",
+      },
+      {
+        heading: "Access and audit history",
+        body: "Account approvals and dataset permissions control access. The system keeps an audit history of record changes, and request edits use version checks to prevent overwriting a newer update.",
+      },
+    ],
+  },
+  {
     title: "Municipal Siniloan Website",
     image: "projects/siniloan/01-home.webp",
     imageAlt: "Municipality of Siniloan official website homepage with municipal hall and government services",

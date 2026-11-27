@@ -1,0 +1,14 @@
+{
+  "origin": "http://127.0.0.1:4177/",
+  "capturedAt": "2026-11-27T08:52:12.908Z",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "dimensions": {
+    "width": 1440,
+    "height": 1182
+  },
+  "conversion": "Full-page Chromium screenshot converted to WebP at quality 84. Development indicator hidden.",
+  "prompt": "Source: browser screenshot of the app's blank municipal data request form in a local guest session. The preview used a placeholder backend and shows no submitted records or personal data."
+}
