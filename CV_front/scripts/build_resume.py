@@ -35,6 +35,12 @@ education = (
 )
 projects = [
     (
+        'Siniloan Digital Governance Platform  ·  <a href="https://siniloandgp.com/" '
+        'color="#256153"><u>siniloandgp.com</u></a>',
+        "Municipal web platform for user accounts, employee records, leave approvals, "
+        "travel order submission and tracking, and system metrics.  TypeScript · MongoDB",
+    ),
+    (
         "SkillDis",
         "Inclusive intelligent job matching for PWD job seekers, using skills, experience, "
         "and accessibility requirements.  PHP · MySQL · JavaScript · NLP",

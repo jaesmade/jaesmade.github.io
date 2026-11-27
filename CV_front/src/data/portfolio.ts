@@ -428,6 +428,37 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Siniloan Digital Governance Platform",
+    image: "projects/siniloan-digital-governance/01-system-overview.webp",
+    imageAlt: "Demo dashboard showing system metrics, module status, and recent activity panels",
+    liveUrl: "https://siniloandgp.com/",
+    screenshots: [
+      { src: "projects/siniloan-digital-governance/01-system-overview.webp", alt: "Demo dashboard showing system metrics, module status, and recent activity panels", caption: "System overview" },
+      { src: "projects/siniloan-digital-governance/02-account-management.webp", alt: "Account management page with module and role filters and an empty accounts table", caption: "Account management" },
+      { src: "projects/siniloan-digital-governance/03-employee-filter.webp", alt: "Employee search page with advanced filters and CSV export", caption: "Employee filtering" },
+      { src: "projects/siniloan-digital-governance/04-leave-applications.webp", alt: "Leave applications queue showing requests by review status", caption: "Leave applications" },
+      { src: "projects/siniloan-digital-governance/05-travel-orders.webp", alt: "Travel order workspace with submission and request status controls", caption: "Travel orders" },
+    ],
+    category: "Web",
+    description:
+      "A web platform for the Municipality of Siniloan, Laguna that brings account administration, employee records, leave approvals, and travel orders into one portal.",
+    tech: ["TypeScript", "MongoDB"],
+    details: [
+      {
+        heading: "Account administration and monitoring",
+        body: "Administrators can review pending accounts and role change requests, manage module access, and view activity logs. The system dashboard summarizes account, staffing, and module activity.",
+      },
+      {
+        heading: "Employee records and leave",
+        body: "HR staff can search employee records, combine filters, and export results to CSV. The leave queue shows applications awaiting recommendation, certification, or approval.",
+      },
+      {
+        heading: "Travel orders",
+        body: "Staff can submit travel orders, track their status, and consult a registry of approved orders.",
+      },
+    ],
+  },
+  {
     title: "Siniloan Enterprise Data Management",
     image: "projects/siniloan-data-management/01-guest-landing.webp",
     imageAlt: "Siniloan Enterprise Data Management guest page with options to request data or an interview",
