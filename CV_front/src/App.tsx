@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { home, profile, projects, type Project } from "./data/portfolio";
 import ToolboxIcon from "./components/ToolboxIcon";
 import ScreenshotViewer from "./components/ScreenshotViewer";
@@ -86,6 +86,7 @@ function ProjectIcon({ project }: { project: Project }) {
     : <Icon name={projectIcons[project.title] || "portfolio"} />;
 }
 function ProjectImage({ project, loading = "lazy", onLoad, onError }: { project: Pick<Project, "title" | "image" | "imageAlt">; loading?: "lazy" | "eager"; onLoad?: (image: HTMLImageElement) => void; onError?: () => void }) {
+  const fallback = `${import.meta.env.BASE_URL}projects/placeholder.svg`;
   return (
     <img
       src={`${import.meta.env.BASE_URL}${project.image}`}
@@ -94,10 +95,13 @@ function ProjectImage({ project, loading = "lazy", onLoad, onError }: { project:
       height="720"
       loading={loading}
       decoding="async"
-      onLoad={(event) => onLoad?.(event.currentTarget)}
+      onLoad={(event) => {
+        const image = event.currentTarget;
+        if (image.getAttribute("src") === fallback) image.dataset.fallbackLoaded = "true";
+        else onLoad?.(image);
+      }}
       onError={(event) => {
         onError?.();
-        const fallback = `${import.meta.env.BASE_URL}projects/placeholder.svg`;
         if (event.currentTarget.getAttribute("src") !== fallback) {
           event.currentTarget.src = fallback;
           event.currentTarget.alt = `Image unavailable for ${project.title}`;
@@ -180,8 +184,13 @@ function ProjectGallery({ project }: { project: Project }) {
 }
 function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"overview" | "explore">("overview");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+
+  useLayoutEffect(() => {
+    bodyRef.current?.scrollTo(0, 0);
+  }, [activeTab]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -257,7 +266,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             </button>
           ))}
         </div>
-        <div className="project-dialog-body" key={activeTab}>
+        <div className="project-dialog-body" ref={bodyRef}>
           <section
             className="project-tabpanel project-overview"
             id="project-panel-overview"

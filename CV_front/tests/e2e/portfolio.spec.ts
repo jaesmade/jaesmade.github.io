@@ -111,6 +111,21 @@ test("keyboard gallery navigation and nested viewer restore focus", async ({ pag
   await expect(enlarge).toBeFocused();
 });
 
+test("project gallery keeps its screenshot position when switching tabs", async ({ page }) => {
+  await page.goto("/#portfolio");
+  await page.getByRole("group", { name: "Choose a project" }).getByRole("button", { name: /^SkillDis/ }).click();
+  await page.getByRole("button", { name: "View project: SkillDis" }).click();
+  const dialog = page.getByRole("dialog", { name: "SkillDis" });
+  const gallery = dialog.getByRole("region", { name: "SkillDis screenshots" });
+  await gallery.getByRole("button", { name: "Next screenshot" }).click();
+  await expect(gallery.getByText("2 / 5")).toBeVisible();
+
+  await dialog.getByRole("tab", { name: "Details & links" }).click();
+  await expect(gallery).toBeHidden();
+  await dialog.getByRole("tab", { name: "Overview" }).click();
+  await expect(gallery.getByText("2 / 5")).toBeVisible();
+});
+
 test("theme preference survives reload", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Switch to dark theme" }).click();
@@ -151,4 +166,16 @@ test("featured screenshot reports failure when image and fallback cannot load", 
   await page.getByRole("button", { name: "Next project" }).click();
   const slide = page.getByRole("group", { name: "Screen Assistant (Study Desk)" });
   await expect(slide.getByText("Screenshot unavailable")).toBeVisible();
+});
+
+test("featured screenshot keeps its error visible after the placeholder loads", async ({ page }) => {
+  await page.route("**/projects/screen-assistant/01-study-desk.webp", (route) => route.abort());
+  await page.goto("/");
+  await page.getByRole("button", { name: "Next project" }).click();
+  const slide = page.getByRole("group", { name: "Screen Assistant (Study Desk)" });
+  const placeholder = slide.getByAltText("Image unavailable for Screen Assistant (Study Desk)");
+  await expect(placeholder).toHaveAttribute("src", /\/projects\/placeholder\.svg$/);
+  await expect.poll(() => placeholder.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  await expect(slide.getByText("Screenshot unavailable")).toBeVisible();
+  await expect(placeholder).toBeVisible();
 });

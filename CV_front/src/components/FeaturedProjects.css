@@ -52,8 +52,18 @@
 }
 
 .home-feature-stage .home-feature-media.is-loading img,
-.home-feature-stage .home-feature-media.is-failed img {
+.home-feature-stage .home-feature-media.is-failed img:not([data-fallback-loaded]) {
   visibility: hidden;
+}
+
+.home-feature-stage .home-feature-media.is-failed {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-feature-stage .home-feature-media.is-failed img[data-fallback-loaded] {
+  flex: 1;
+  min-height: 0;
 }
 
 .home-feature-media-message {
@@ -65,6 +75,11 @@
   color: var(--muted);
   font-size: var(--type-small);
   text-align: center;
+}
+
+.home-feature-media.is-failed img[data-fallback-loaded] + .home-feature-media-message {
+  position: static;
+  padding: var(--space-2) 0 0;
 }
 
 .home-feature-stage .home-feature-media img {
