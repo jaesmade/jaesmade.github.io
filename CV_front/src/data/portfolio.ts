@@ -442,6 +442,7 @@ export const projects: Project[] = [
     contribution: "I built the separate data and interview request workflows, the TUPAD beneficiary module, and spreadsheet import previews with validation and duplicate detection.",
     approach: "A Next.js interface uses Supabase Auth for sign-in and PostgreSQL row-level security to enforce access by role and dataset.",
     tech: ["Next.js", "TypeScript", "Supabase", "React", "PostgreSQL", "ExcelJS"],
+    repository: { url: "https://github.com/jaesmade/siniloan-data-management" },
     details: [
       {
         heading: "Data and interview requests",

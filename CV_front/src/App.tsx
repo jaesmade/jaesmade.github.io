@@ -490,6 +490,13 @@ export default function App() {
             <a className="wordmark" href="#home">
               {profile.handle}
             </a>
+            <nav className="section-nav" aria-label="Sections">
+              {pages.map((p) => (
+                <a key={p} href={`#${p}`} aria-current={page === p ? "page" : undefined}>
+                  {pageLabels[p]}
+                </a>
+              ))}
+            </nav>
           </div>
           <main ref={mainRef} id="main" aria-label={pageLabels[page]} className={page === "home" ? "home-main" : undefined} tabIndex={-1}>
             {page === "home" ? (

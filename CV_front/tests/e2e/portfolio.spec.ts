@@ -11,6 +11,35 @@ test("skip link preserves the About route and focuses its content", async ({ pag
   await expect(page.getByRole("heading", { name: "About me" })).toBeVisible();
 });
 
+test.describe("Mobile navigation", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test("visitors can switch sections from the first viewport", async ({ page }) => {
+    await page.goto("/#portfolio");
+    const sections = page.getByRole("navigation", { name: "Sections", exact: true });
+    await expect(sections).toBeInViewport({ ratio: 1 });
+    await expect(sections.getByRole("link", { name: "Projects", exact: true })).toHaveAttribute("aria-current", "page");
+
+    for (const { name, hash, heading } of [
+      { name: "About", hash: "#about", heading: "About me" },
+      { name: "Contact", hash: "#contact", heading: "Contact" },
+      { name: "Home", hash: "#home", heading: /Hey, I'm/ },
+      { name: "Projects", hash: "#portfolio", heading: "Projects" },
+    ]) {
+      const link = sections.getByRole("link", { name, exact: true });
+      await expect(link).toBeInViewport({ ratio: 1 });
+      await expect(link).toHaveAttribute("href", hash);
+      await link.tap();
+      await expect(page).toHaveURL(new RegExp(`${hash}$`));
+      await expect(page.getByRole("heading", { name: heading, level: 1 })).toBeVisible();
+      await expect(link).toHaveAttribute("aria-current", "page");
+    }
+
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(sections).toHaveCount(0);
+  });
+});
+
 test("project filtering and keyboard tabs preserve dialog focus", async ({ page }) => {
   await page.goto("/#portfolio");
   const filters = page.getByRole("group", { name: "Filter projects" });
