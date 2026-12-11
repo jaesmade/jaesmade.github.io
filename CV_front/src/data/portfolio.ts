@@ -26,6 +26,7 @@ export const profile = {
   location: "Philippines",
   email: "jaesmade@gmail.com",
   status: "Open to opportunities",
+  age: "25 (Jul 9, 2001)",
   intro:
     "I build web apps and automation tools that simplify everyday work.",
   about: [

@@ -32,7 +32,7 @@ function Icon({ name }: { name: string }) {
     next: "m9 5 7 7-7 7",
     about: "M20 21v-2a7 7 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
     location: "M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
-    status: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM8 12l3 3 5-6",
+    calendar: "M4 5h16v15H4ZM8 3v4m8-4v4M4 10h16",
     education: "m2 8 10-5 10 5-10 5ZM6 10v7c4 3 8 3 12 0v-7M22 8v9",
     portfolio: "M3 7h18v14H3ZM8 7V3h8v4M3 12h18M10 12v3h4v-3",
     folder: "M3 5h5V4h4v2h9v14H3ZM3 9h18",
@@ -584,7 +584,7 @@ export default function App() {
                         <ul className="profile-facts" aria-label="Profile details">
                           <li><Icon name="about" /><span>{profile.role}</span></li>
                           <li><Icon name="location" /><span>{profile.location}</span></li>
-                          <li><Icon name="status" /><span>{profile.status}</span></li>
+                          <li><Icon name="calendar" /><span>{profile.age}</span></li>
                         </ul>
                         <a
                           className="resume-download"
