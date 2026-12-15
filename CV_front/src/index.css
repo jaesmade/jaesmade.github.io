@@ -260,8 +260,7 @@ b i {
   .social>a { display: none; }
   .download { font-size: 13px; gap: 5px; padding: 8px 0; }
   nav a svg { display: none; }
-  nav a[href="#skills"],nav a[href="#certificates"] { display: none; }
-  nav a { padding: 11px 10px; }
+  nav a { justify-content: center; min-height: 44px; padding: 8px 6px; }
   .hero { display: flex; flex-wrap: wrap; gap: 12px; }
   h1 { font-size: clamp(34px,8.9vw,49px); }
   .hero p { order: 2; font-size: 16px; margin: 0; }
@@ -288,7 +287,8 @@ b i {
   .identity strong { font-size: 16px; }
   .identity span { font-size: 13px; }
   .social>* { width: 30px; height: 32px; }
-  nav a { padding: 11px 5px; }
+  nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  nav a { padding-inline: 2px; }
   .board .home-feature { order: -3; }
   .board .live-site { order: -2; }
   .board .more { order: -1; }
@@ -352,8 +352,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 button, .primary-button, .secondary-button, .back-link, .project-preview-media, .project-dialog-media, .certificate-link, .project-choice-category, .filter-count { border-radius: 10px; }
 .contact-socials a { display: flex; gap: 8px; align-items: center; font-weight: 600; }
 .contact-socials a:hover { color: var(--blue); }
-.about-grid, .about-toolbox, .certificate-section, .contact-panel, .project-preview, dialog { border-radius: 20px; box-shadow: 0 8px 24px #1533660d; }
-.inner-page :is(.about-grid,.about-toolbox,.certificate-section,.contact-panel) { background: var(--card); border: 1px solid var(--line); padding: clamp(16px,2vw,32px); }
+.about-grid, .toolbox-groups, .certificate-list, .contact-panel, .project-preview, dialog { border-radius: 20px; box-shadow: 0 8px 24px #1533660d; }
+.inner-page :is(.about-grid,.toolbox-groups,.certificate-list,.contact-panel) { background: var(--card); border: 1px solid var(--line); padding: clamp(16px,2vw,32px); }
 .about-photo, .about-portrait { border-radius: 12px; }
 .resume-download {
   padding: 12px;
@@ -455,10 +455,9 @@ button, .primary-button, .secondary-button, .back-link, .project-preview-media, 
   margin-top: var(--space-6);
 }
 .about-actions .primary-button { width: min(100%, 360px); }
-.about-toolbox, .certificate-section { margin-top: var(--space-8); scroll-margin: 24px; }
 .toolbox-group { display: grid; grid-template-columns: 200px minmax(0, 1fr); border-bottom: 1px solid var(--line-soft); }
 .toolbox-group:last-child { border-bottom: 0; }
-.toolbox-group h3 {
+.toolbox-group h2 {
   margin: 0;
   align-self: center;
   padding: var(--space-4) var(--space-5) var(--space-4) 0;
@@ -503,7 +502,7 @@ button, .primary-button, .secondary-button, .back-link, .project-preview-media, 
 :root[data-theme="dark"] .toolbox-icon[data-icon="Machine Learning"] { color: #c2a0f0; }
 :root[data-theme="dark"] .toolbox-icon[data-icon="NLP"] { color: #74ced9; }
 :root[data-theme="dark"] .toolbox-icon[data-icon="UI/UX Design"] { color: #f2a58c; }
-.certificate-list { list-style: none; margin: 0; padding: 0; }
+.certificate-list { list-style: none; margin: 0; }
 .certificate-item {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -526,7 +525,7 @@ button, .primary-button, .secondary-button, .back-link, .project-preview-media, 
 }
 .certificate-icon svg { width: 22px; height: 22px; }
 .certificate-details { min-width: 0; overflow-wrap: anywhere; }
-.certificate-details h3 { margin: 0 0 var(--space-1); font-size: 17px; line-height: 1.45; }
+.certificate-details h2 { margin: 0 0 var(--space-1); font-size: 17px; line-height: 1.45; }
 .certificate-meta {
   display: flex;
   flex-wrap: wrap;
@@ -981,7 +980,7 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .about-actions .primary-button { width: 100%; }
   .about-education { gap: var(--space-3); }
   .toolbox-group { grid-template-columns: 1fr; padding-block: var(--space-3); }
-  .toolbox-group h3 { padding: 0 0 var(--space-2); }
+  .toolbox-group h2 { padding: 0 0 var(--space-2); }
   .toolbox-skills { border-left: 0; padding: 0; gap: var(--space-2) var(--space-4); }
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-select .filters button { gap: var(--space-1); padding-inline: var(--space-2); }

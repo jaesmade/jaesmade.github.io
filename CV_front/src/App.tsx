@@ -436,9 +436,131 @@ function ProjectPreview({ project, onOpen }: {
     </section>
   );
 }
+function AboutPage() {
+  return (
+    <div className="about-grid">
+      <div className="about-profile">
+        <div className="about-portrait">
+          <img
+            className="about-photo"
+            src={profile.photo}
+            alt={`Portrait of ${profile.name}`}
+            width="1112"
+            height="1414"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <ul className="profile-facts" aria-label="Profile details">
+          <li><Icon name="about" /><span>{profile.role}</span></li>
+          <li><Icon name="location" /><span>{profile.location}</span></li>
+          <li><Icon name="calendar" /><span>{profile.age}</span></li>
+        </ul>
+        <a
+          className="resume-download"
+          href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`}
+          download="Josh-Andrew-Esmade-Resume.pdf"
+        >
+          <span className="resume-download-icon"><Icon name="resume" /></span>
+          <span className="resume-download-copy">
+            <strong>Download résumé</strong>
+            <small className="resume-format">(PDF)</small>
+          </span>
+        </a>
+      </div>
+      <div className="about-story">
+        <h2>{profile.name}</h2>
+        <p className="about-intro">{profile.intro}</p>
+        {profile.about.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+        <section className="about-education" aria-label="Education">
+          <Icon name="education" />
+          <div>
+            {profile.education.map((education) => (
+              <div key={education.degree}>
+                <h3>{education.degree}</h3>
+                <p>{education.school}<br />{education.detail}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <div className="about-actions">
+          <a className="primary-button" href="#portfolio">
+            View projects
+            <Icon name="portfolio" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function SkillsPage() {
+  return (
+    <div className="toolbox-groups">
+      {profile.skillGroups.map((group) => (
+        <div className="toolbox-group" key={group.title}>
+          <h2>{group.title}</h2>
+          <ul className="toolbox-skills">
+            {group.skills.map((skill) => (
+              <li key={skill}><ToolboxIcon name={skill} />{skill}</li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CertificatesPage() {
+  if (!profile.certificates.length) return <p className="certificates-empty">No certificates to display.</p>;
+  return (
+    <ul className="certificate-list">
+      {profile.certificates.map((certificate) => (
+        <li className="certificate-item" key={certificate.id}>
+          <span className="certificate-icon"><Icon name="certificate" /></span>
+          <div className="certificate-details">
+            <h2>{certificate.title}</h2>
+            <div className="certificate-meta">
+              <span>{certificate.issuer}</span>
+              {certificate.issued && <span>{certificate.issued}</span>}
+            </div>
+          </div>
+          {(certificate.file || certificate.credentialUrl) && (
+            <div className="certificate-actions">
+              {certificate.file && (
+                <a
+                  className="certificate-link"
+                  href={`${import.meta.env.BASE_URL}${certificate.file}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View certificate: ${certificate.title} (opens in a new tab)`}
+                >
+                  View certificate
+                </a>
+              )}
+              {certificate.credentialUrl && (
+                <a
+                  className="certificate-link"
+                  href={certificate.credentialUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Verify credential: ${certificate.title} (opens in a new tab)`}
+                >
+                  Verify credential
+                </a>
+              )}
+            </div>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export default function App() {
-  const [route, setPage] = useState<Page>(getPage);
-  const page = route === "skills" || route === "certificates" ? "about" : route;
+  const [page, setPage] = useState<Page>(getPage);
   const [filter, setFilter] = useState("All");
   const [activeProjectTitle, setActiveProjectTitle] = useState(featuredProjects[0]?.title ?? projects[0]?.title ?? "");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
@@ -477,12 +599,7 @@ export default function App() {
     document.title = `${profile.name} — ${page === "home" ? "Developer portfolio" : pageLabels[page]}`;
     if (previousPageRef.current !== page) mainRef.current?.focus({ preventScroll: true });
     previousPageRef.current = page;
-    if (route === "skills" || route === "certificates") {
-      const target = document.getElementById(route);
-      target?.focus({ preventScroll: true });
-      target?.scrollIntoView();
-    }
-  }, [page, route]);
+  }, [page]);
   useEffect(() => {
     if (copyState === "idle") return;
     const timeout = window.setTimeout(() => setCopyState("idle"), 5000);
@@ -515,7 +632,7 @@ export default function App() {
           </div>
           <nav aria-label="Sections">
             {pages.map(p => (
-              <a key={p} href={`#${p}`} aria-current={route === p ? "page" : undefined}>
+              <a key={p} href={`#${p}`} aria-current={page === p ? "page" : undefined}>
                 <Icon name={p === "certificates" ? "certificate" : p} />
                 {pageLabels[p]}
               </a>
@@ -598,129 +715,13 @@ export default function App() {
                   </a>
                   <div className="page-heading-copy">
                     <h1>{page === "about" ? "About me" : pageLabels[page]}</h1>
+                    {page === "certificates" && <p>Certificates of participation from technical webinars.</p>}
                     {page === "portfolio" && <p>Web apps, automation tools and desktop software.</p>}
                   </div>
                 </header>
-                {page === "about" && (
-                  <>
-                    <div className="about-grid">
-                      <div className="about-profile">
-                        <div className="about-portrait">
-                          <img
-                            className="about-photo"
-                            src={profile.photo}
-                            alt={`Portrait of ${profile.name}`}
-                            width="1112"
-                            height="1414"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                        <ul className="profile-facts" aria-label="Profile details">
-                          <li><Icon name="about" /><span>{profile.role}</span></li>
-                          <li><Icon name="location" /><span>{profile.location}</span></li>
-                          <li><Icon name="calendar" /><span>{profile.age}</span></li>
-                        </ul>
-                        <a
-                          className="resume-download"
-                          href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`}
-                          download="Josh-Andrew-Esmade-Resume.pdf"
-                        >
-                          <span className="resume-download-icon"><Icon name="resume" /></span>
-                          <span className="resume-download-copy">
-                            <strong>Download résumé</strong>
-                            <small className="resume-format">(PDF)</small>
-                          </span>
-                        </a>
-                      </div>
-                      <div className="about-story">
-                        <h2>{profile.name}</h2>
-                        <p className="about-intro">{profile.intro}</p>
-                        {profile.about.map((p) => (
-                          <p key={p}>{p}</p>
-                        ))}
-                        <section className="about-education" aria-label="Education">
-                          <Icon name="education" />
-                          <div>
-                            {profile.education.map((education) => (
-                              <div key={education.degree}>
-                                <h3>{education.degree}</h3>
-                                <p>{education.school}<br />{education.detail}</p>
-                              </div>
-                            ))}
-                          </div>
-                        </section>
-                        <div className="about-actions">
-                          <a className="primary-button" href="#portfolio">
-                            View projects
-                            <Icon name="portfolio" />
-                          </a>
-                        </div>
-                      </div>
-                    </div>
-                    <section id="skills" tabIndex={-1} className="about-toolbox" aria-labelledby="toolbox-heading">
-                      <h2 id="toolbox-heading">My toolbox</h2>
-                      <div className="toolbox-groups">
-                        {profile.skillGroups.map((group) => (
-                          <div className="toolbox-group" key={group.title}>
-                            <h3>{group.title}</h3>
-                            <ul className="toolbox-skills">
-                              {group.skills.map((skill) => (
-                                <li key={skill}><ToolboxIcon name={skill} />{skill}</li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
-                      </div>
-                    </section>
-                    {profile.certificates.length > 0 && (
-                    <section id="certificates" tabIndex={-1} className="certificate-section" aria-labelledby="certificates-heading">
-                      <h2 id="certificates-heading">Webinar certificates</h2>
-                      <p className="certificate-intro">Certificates of participation from technical webinars.</p>
-                        <ul className="certificate-list">
-                          {profile.certificates.map((certificate) => (
-                            <li className="certificate-item" key={certificate.id}>
-                              <span className="certificate-icon"><Icon name="certificate" /></span>
-                              <div className="certificate-details">
-                                <h3>{certificate.title}</h3>
-                                <div className="certificate-meta">
-                                  <span>{certificate.issuer}</span>
-                                  {certificate.issued && <span>{certificate.issued}</span>}
-                                </div>
-                              </div>
-                              {(certificate.file || certificate.credentialUrl) && (
-                                <div className="certificate-actions">
-                                  {certificate.file && (
-                                    <a
-                                      className="certificate-link"
-                                      href={`${import.meta.env.BASE_URL}${certificate.file}`}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      aria-label={`View certificate: ${certificate.title} (opens in a new tab)`}
-                                    >
-                                      View certificate
-                                    </a>
-                                  )}
-                                  {certificate.credentialUrl && (
-                                    <a
-                                      className="certificate-link"
-                                      href={certificate.credentialUrl}
-                                      target="_blank"
-                                      rel="noreferrer"
-                                      aria-label={`Verify credential: ${certificate.title} (opens in a new tab)`}
-                                    >
-                                      Verify credential
-                                    </a>
-                                  )}
-                                </div>
-                              )}
-                            </li>
-                          ))}
-                        </ul>
-                    </section>
-                    )}
-                  </>
-                )}
+                {page === "about" && <AboutPage />}
+                {page === "skills" && <SkillsPage />}
+                {page === "certificates" && <CertificatesPage />}
                 {page === "portfolio" && (
                   <div className="project-select">
                     <div className="filters" role="group" aria-label="Filter projects">

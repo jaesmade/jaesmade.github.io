@@ -11,10 +11,10 @@ Josh Andrew Esmade's personal CV and developer portfolio. Visitors can learn abo
 ## Capabilities and Constraints
 
 - Existing React, TypeScript, and Vite application in `CV_front/`.
-- Four hash-routed pages include Home, Projects, About and Contact.
+- Six hash-routed pages include Home, Projects, About, Skills, Certificates and Contact.
 - Preserve profile copy, real project details, portrait, toolbox icons, certificates, résumé download, project filters and detail dialogs, and contact destinations.
 - Remember the visitor’s light or dark preference. Keep the existing storage key for returning visitors.
-- Skills and Certificates link to sections of About. The résumé alias still opens About.
+- Skills and Certificates each open a dedicated page. The résumé alias still opens About.
 
 ## Brand Commitments
 

@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-test("the home page leads with web projects and links to About sections", async ({ page }) => {
+test("home links to separate About, Skills and Certificates pages", async ({ page }) => {
   await page.goto("/");
   const main = page.getByRole("main");
   const featured = main.getByRole("button", { name: "View project: HITOVEST" });
@@ -9,14 +9,31 @@ test("the home page leads with web projects and links to About sections", async 
   await page.keyboard.press("Escape");
   await expect(featured).toBeFocused();
 
-  await main.getByRole("link", { name: /Tools I work with/ }).click();
-  await expect(page.locator("#skills")).toBeInViewport();
+  const education = main.getByRole("region", { name: "Education" });
+  const automation = main.getByRole("heading", { name: "Automation" });
+  const certificates = main.getByRole("link", { name: /View certificate:/ });
+
+  await main.getByRole("link", { name: /About me/ }).click();
+  await expect(education).toBeVisible();
+  await expect(automation).toHaveCount(0);
+  await expect(certificates).toHaveCount(0);
   await page.goBack();
+
+  await main.getByRole("link", { name: /Tools I work with/ }).click();
+  await expect(page).toHaveURL(/#skills$/);
+  await expect(page.getByRole("main", { name: "Skills" })).toBeFocused();
+  await expect(automation).toBeVisible();
+  await expect(education).toHaveCount(0);
+  await expect(certificates).toHaveCount(0);
+  await page.goBack();
+
   await main.getByRole("link", { name: /Certificates/ }).click();
   await expect(page).toHaveURL(/#certificates$/);
   await page.reload();
-  await expect(page.locator("#certificates")).toBeInViewport();
-  await expect(page.locator("#certificates a")).toHaveCount(7);
+  await expect(main.getByRole("heading", { level: 1, name: "Certificates" })).toBeInViewport();
+  await expect(certificates).toHaveCount(7);
+  await expect(education).toHaveCount(0);
+  await expect(automation).toHaveCount(0);
 });
 
 test("skip link preserves the About route and focuses its content", async ({ page }) => {
@@ -41,6 +58,8 @@ test.describe("Mobile navigation", () => {
 
     for (const { name, hash, heading } of [
       { name: "About", hash: "#about", heading: "About me" },
+      { name: "Skills", hash: "#skills", heading: "Skills" },
+      { name: "Certificates", hash: "#certificates", heading: "Certificates" },
       { name: "Contact", hash: "#contact", heading: "Contact" },
       { name: "Home", hash: "#home", heading: /I build web apps/ },
       { name: "Projects", hash: "#portfolio", heading: "Projects" },

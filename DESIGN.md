@@ -38,9 +38,9 @@ The home page leads with web projects. Navy text and cobalt controls sit on warm
 ## Layout
 
 - Above 1120px, place the profile, social links, theme control, navigation and résumé in a left column. Keep the main content within the 1630px shell.
-- On smaller screens, move the profile and navigation above the content. At 930px, switch the four-column grid to two columns. At 700px, stack cards and show four primary navigation links.
+- On smaller screens, move the profile and navigation above the content. At 930px, switch the four-column grid to two columns. At 700px, stack cards. At 520px and below, arrange all six navigation links in two rows.
 - Use a double-width featured project with a screenshot, a short task description and rotation controls. Put the live website and related web projects directly after it on small phones.
-- About contains the biography, education, grouped skills and webinar certificates.
+- About presents the biography, education and résumé. Skills groups technologies by area. Certificates lists webinar participation and links to each PDF. Each page has its own heading, URL and navigation state.
 - Projects pairs a filterable list with a preview and a detail dialog. Contact groups the email action, clipboard feedback and social destinations.
 
 ## Interaction
