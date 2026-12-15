@@ -1,5 +1,24 @@
 import { expect, test } from "@playwright/test";
 
+test("the home page leads with web projects and links to About sections", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  const featured = main.getByRole("button", { name: "View project: HITOVEST" });
+  await featured.click();
+  await expect(page.getByRole("dialog", { name: "HITOVEST" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(featured).toBeFocused();
+
+  await main.getByRole("link", { name: /Tools I work with/ }).click();
+  await expect(page.locator("#skills")).toBeInViewport();
+  await page.goBack();
+  await main.getByRole("link", { name: /Certificates/ }).click();
+  await expect(page).toHaveURL(/#certificates$/);
+  await page.reload();
+  await expect(page.locator("#certificates")).toBeInViewport();
+  await expect(page.locator("#certificates a")).toHaveCount(7);
+});
+
 test("skip link preserves the About route and focuses its content", async ({ page }) => {
   await page.goto("/#about");
   const skip = page.getByRole("link", { name: "Skip to content" });
@@ -23,7 +42,7 @@ test.describe("Mobile navigation", () => {
     for (const { name, hash, heading } of [
       { name: "About", hash: "#about", heading: "About me" },
       { name: "Contact", hash: "#contact", heading: "Contact" },
-      { name: "Home", hash: "#home", heading: /Hey, I'm/ },
+      { name: "Home", hash: "#home", heading: /I build web apps/ },
       { name: "Projects", hash: "#portfolio", heading: "Projects" },
     ]) {
       const link = sections.getByRole("link", { name, exact: true });
@@ -36,7 +55,7 @@ test.describe("Mobile navigation", () => {
     }
 
     await page.setViewportSize({ width: 1280, height: 900 });
-    await expect(sections).toHaveCount(0);
+    await expect(sections).toBeVisible();
   });
 });
 
@@ -140,7 +159,7 @@ test("featured screenshot shows loading until a delayed image arrives", async ({
   const gate = new Promise<void>((resolve) => { release = resolve; });
   let requested!: () => void;
   const imageRequested = new Promise<void>((resolve) => { requested = resolve; });
-  await page.route("**/projects/screen-assistant/01-study-desk.webp", async (route) => {
+  await page.route("**/projects/skilldis/03-pwd-dashboard.webp", async (route) => {
     requested();
     await gate;
     await route.continue();
@@ -149,10 +168,10 @@ test("featured screenshot shows loading until a delayed image arrives", async ({
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await imageRequested;
     await page.getByRole("button", { name: "Next project" }).click();
-    const slide = page.getByRole("group", { name: "Screen Assistant (Study Desk)" });
+    const slide = page.getByRole("group", { name: "SkillDis" });
     await expect(slide.getByText("Loading screenshot…")).toBeVisible();
     release();
-    await expect(slide.getByRole("img", { name: "Study Desk initial workspace with question input, screen capture controls, and study-coach panel" })).toBeVisible();
+    await expect(slide.getByRole("img", { name: "SkillDis PWD job seeker dashboard with job recommendations and accessibility tools" })).toBeVisible();
     await expect(slide.getByText("Loading screenshot…")).toBeHidden();
   } finally {
     release();
@@ -160,20 +179,20 @@ test("featured screenshot shows loading until a delayed image arrives", async ({
 });
 
 test("featured screenshot reports failure when image and fallback cannot load", async ({ page }) => {
-  await page.route("**/projects/screen-assistant/01-study-desk.webp", (route) => route.abort());
+  await page.route("**/projects/skilldis/03-pwd-dashboard.webp", (route) => route.abort());
   await page.route("**/projects/placeholder.svg", (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Next project" }).click();
-  const slide = page.getByRole("group", { name: "Screen Assistant (Study Desk)" });
+  const slide = page.getByRole("group", { name: "SkillDis" });
   await expect(slide.getByText("Screenshot unavailable")).toBeVisible();
 });
 
 test("featured screenshot keeps its error visible after the placeholder loads", async ({ page }) => {
-  await page.route("**/projects/screen-assistant/01-study-desk.webp", (route) => route.abort());
+  await page.route("**/projects/skilldis/03-pwd-dashboard.webp", (route) => route.abort());
   await page.goto("/");
   await page.getByRole("button", { name: "Next project" }).click();
-  const slide = page.getByRole("group", { name: "Screen Assistant (Study Desk)" });
-  const placeholder = slide.getByAltText("Image unavailable for Screen Assistant (Study Desk)");
+  const slide = page.getByRole("group", { name: "SkillDis" });
+  const placeholder = slide.getByAltText("Image unavailable for SkillDis");
   await expect(placeholder).toHaveAttribute("src", /\/projects\/placeholder\.svg$/);
   await expect.poll(() => placeholder.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(slide.getByText("Screenshot unavailable")).toBeVisible();

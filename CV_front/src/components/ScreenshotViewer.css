@@ -30,7 +30,7 @@
   box-shadow: 0 20px 64px var(--shadow);
 }
 .screenshot-viewer[open] { display: flex; flex-direction: column; }
-.screenshot-viewer::backdrop { background: #102515d9; }
+.screenshot-viewer::backdrop { background: #0b1e42b8; }
 .screenshot-viewer-header {
   display: flex;
   align-items: flex-start;
@@ -42,7 +42,7 @@
 .screenshot-viewer-header h2 {
   min-width: 0;
   margin: 0;
-  font-family: Pixel, monospace;
+  font-family: inherit;
   font-size: clamp(14px, 2vw, 22px);
   font-weight: 400;
   line-height: 1.6;

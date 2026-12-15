@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import type { Project } from "../data/portfolio";
+import { home, type Project } from "../data/portfolio";
 import "./FeaturedProjects.css";
 
 type FeaturedProjectsProps = {
@@ -87,7 +87,7 @@ export default function FeaturedProjects({
   return (
     <section
       ref={sectionRef}
-      className="home-feature home-feature-rotator"
+      className="home-feature wide"
       aria-labelledby={`${id}-heading`}
       aria-roledescription="carousel"
       onPointerEnter={(event) => { if (event.pointerType !== "touch") setHovered(true); }}
@@ -98,8 +98,7 @@ export default function FeaturedProjects({
       }}
     >
       <div className="home-feature-header">
-        <h2 id={`${id}-heading`}>Featured projects</h2>
-        <span>{projects[visibleIndex].category}</span>
+        <b id={`${id}-heading`}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6Q2 4 4 4H9l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></svg></i>Featured project</b>
       </div>
       <div className="home-feature-stage" aria-live="off">
         {projects.map((project, index) => {
@@ -119,10 +118,7 @@ export default function FeaturedProjects({
                 ? <FeaturedProjectMedia project={project} renderImage={renderImage} />
                 : <div className="home-feature-media" />}
               <h3 id={titleId}>{project.title}</h3>
-              <p>{project.description}</p>
-              <ul className="home-feature-tech" aria-label={`${project.title} technologies`}>
-                {project.tech.slice(0, 3).map((technology) => <li key={technology}>{technology}</li>)}
-              </ul>
+              <p>{home.summaries[project.title] ?? project.description}</p>
               <button
                 className="text-link home-feature-action"
                 type="button"

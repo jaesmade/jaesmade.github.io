@@ -552,6 +552,16 @@ export const projects: Project[] = [
 
 // Homepage editorial choices reference real projects in the portfolio above.
 export const home = {
-  featuredProjects: "all" as "all" | string[],
+  featuredProjects: ["HITOVEST", "SkillDis", "Gaylingua"],
+  summaries: {
+    HITOVEST: "Plan feed, monitor water quality and find suppliers for a catfish farm.",
+    SkillDis: "Match job seekers with roles based on skills and accessibility needs.",
+    Gaylingua: "Translate phrases and practice Swardspeak with quizzes and games.",
+  } as Record<string, string>,
+  moreProjects: [
+    { title: "SkillDis", caption: "Accessible job matching" },
+    { title: "Gaylingua", caption: "Swardspeak language learning" },
+    { title: "Siniloan Digital Governance Platform", caption: "Municipal employee services" },
+  ],
   rotationIntervalMs: 6000,
 };

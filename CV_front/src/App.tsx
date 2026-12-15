@@ -1,13 +1,20 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
-import { home, profile, projects, type Project } from "./data/portfolio";
+import desk from "./assets/desk.svg";
+import medal from "./assets/medal.svg";
+import { home, profile, projects as catalog, type Project } from "./data/portfolio";
 import ToolboxIcon from "./components/ToolboxIcon";
 import ScreenshotViewer from "./components/ScreenshotViewer";
 import FeaturedProjects from "./components/FeaturedProjects";
 import "./index.css";
-const pages = ["home", "portfolio", "about", "contact"] as const;
+const projects = [...catalog].sort((a, b) => Number(b.category === "Web") - Number(a.category === "Web"));
+const featuredProjects = home.featuredProjects.map(title => projects.find(p => p.title === title)).filter(p => !!p);
+const liveSite = projects.find(p => p.title === "Municipal Siniloan Website");
+const pages = ["home", "portfolio", "about", "skills", "certificates", "contact"] as const;
 type Page = (typeof pages)[number];
 const pageLabels: Record<Page, string> = {
   home: "Home",
+  skills: "Skills",
+  certificates: "Certificates",
   about: "About",
   portfolio: "Projects",
   contact: "Contact",
@@ -26,6 +33,9 @@ const getPage = (): Page => {
 };
 function Icon({ name }: { name: string }) {
   const paths: Record<string, string> = {
+    skills: "M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
+    arrow: "M5 19 19 5M6 5h13v13",
+    grid: "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
     home: "m3 10 9-7 9 7v11h-6v-7H9v7H3Z",
     back: "M20 12H4m7-7-7 7 7 7",
     previous: "m15 5-7 7 7 7",
@@ -94,7 +104,7 @@ function ProjectImage({ project, loading = "lazy", onLoad, onError }: { project:
       width="1280"
       height="720"
       loading={loading}
-      decoding="async"
+      decoding={loading === "eager" ? "sync" : "async"}
       onLoad={(event) => {
         const image = event.currentTarget;
         if (image.getAttribute("src") === fallback) image.dataset.fallbackLoaded = "true";
@@ -427,9 +437,10 @@ function ProjectPreview({ project, onOpen }: {
   );
 }
 export default function App() {
-  const [page, setPage] = useState<Page>(getPage);
+  const [route, setPage] = useState<Page>(getPage);
+  const page = route === "skills" || route === "certificates" ? "about" : route;
   const [filter, setFilter] = useState("All");
-  const [activeProjectTitle, setActiveProjectTitle] = useState(projects[0]?.title ?? "");
+  const [activeProjectTitle, setActiveProjectTitle] = useState(featuredProjects[0]?.title ?? projects[0]?.title ?? "");
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -438,9 +449,6 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   });
-  const featuredProjects = home.featuredProjects === "all"
-    ? projects
-    : projects.filter((project) => home.featuredProjects.includes(project.title));
   const visibleProjects = projects.filter((project) => filter === "All" || project.category === filter);
   const activeProject = visibleProjects.find((project) => project.title === activeProjectTitle) ?? visibleProjects[0];
   const openProject = (project: Project, trigger: HTMLButtonElement) => {
@@ -466,10 +474,15 @@ export default function App() {
     }
   }, [theme]);
   useEffect(() => {
-    document.title = `${profile.name} — ${page === "home" ? "Developer portfolio" : page}`;
+    document.title = `${profile.name} — ${page === "home" ? "Developer portfolio" : pageLabels[page]}`;
     if (previousPageRef.current !== page) mainRef.current?.focus({ preventScroll: true });
     previousPageRef.current = page;
-  }, [page]);
+    if (route === "skills" || route === "certificates") {
+      const target = document.getElementById(route);
+      target?.focus({ preventScroll: true });
+      target?.scrollIntoView();
+    }
+  }, [page, route]);
   useEffect(() => {
     if (copyState === "idle") return;
     const timeout = window.setTimeout(() => setCopyState("idle"), 5000);
@@ -483,87 +496,109 @@ export default function App() {
       }}>
         Skip to content
       </a>
-      <div className={`console-shell${page === "home" ? " console-shell-home" : ""}`}>
-        <span className="shell-screw screw-tl" aria-hidden="true" />
-        <span className="shell-screw screw-tr" aria-hidden="true" />
-        <span className="shell-screw screw-bl" aria-hidden="true" />
-        <span className="shell-screw screw-br" aria-hidden="true" />
-        <header className="console-topbar">
-          <a className="availability" href="#contact">
-            <i aria-hidden="true" />
-            {profile.status}
+      <div className="shell">
+        <aside>
+          <a className="identity" href="#home">
+            <img className="portrait" src={profile.photo} alt="" />
+            <div><strong>{profile.name}</strong><span>@{profile.handle}</span></div>
           </a>
-        </header>
-        <div className="console-screen">
-          <div className="site-header">
-            <a className="wordmark" href="#home">
-              {profile.handle}
-            </a>
-            <nav className="section-nav" aria-label="Sections">
-              {pages.map((p) => (
-                <a key={p} href={`#${p}`} aria-current={page === p ? "page" : undefined}>
-                  {pageLabels[p]}
-                </a>
-              ))}
-            </nav>
+          <div className="social">
+            {profile.socials.map(s => (
+              <a href={s.url} key={s.label} aria-label={s.label} target="_blank" rel="noreferrer">
+                <SocialIcon name={s.label} />
+              </a>
+            ))}
+            <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}
+              aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}>
+              <Icon name={theme === "light" ? "moon" : "sun"} />
+            </button>
           </div>
-          <main ref={mainRef} id="main" aria-label={pageLabels[page]} className={page === "home" ? "home-main" : undefined} tabIndex={-1}>
-            {page === "home" ? (
-              <div className="home-content">
-                <section className="home-layout" aria-label="Introduction and featured work">
-                  <div className="intro">
-                    <h1>
-                      Hey, I'm
-                      <br />
-                      <span className="name-highlight">{profile.firstName}.</span>
-                    </h1>
-                    <p className="intro-location">Developer <span aria-hidden="true">·</span> {profile.location}</p>
-                    <p className="intro-copy">{profile.intro}</p>
-                    <div className="home-actions">
-                      <a className="primary-button home-projects-action" href="#portfolio">
-                        View projects
-                      </a>
-                      <a className="secondary-button home-resume-action"
-                        href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`}
-                        download="Josh-Andrew-Esmade-Resume.pdf">
-                        <Icon name="download" />Download résumé<span className="resume-format">PDF</span>
-                      </a>
-                    </div>
-                    <div className="social-row">
-                      {profile.socials.filter((social) => social.label !== "Facebook").map((social) => (
-                        <a key={social.label} href={social.url} target="_blank" rel="noreferrer">
-                          <SocialIcon name={social.label} />{social.label}
-                        </a>
-                      ))}
-                    </div>
+          <nav aria-label="Sections">
+            {pages.map(p => (
+              <a key={p} href={`#${p}`} aria-current={route === p ? "page" : undefined}>
+                <Icon name={p === "certificates" ? "certificate" : p} />
+                {pageLabels[p]}
+              </a>
+            ))}
+          </nav>
+          <a className="download" href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`} download>
+            <Icon name="download" />Download résumé
+          </a>
+        </aside>
+        <main ref={mainRef} id="main" aria-label={pageLabels[page]} tabIndex={-1}>
+          {page === "home" ? (
+            <>
+              <header className="hero">
+                <h1>I build web apps<span>.</span></h1>
+                <a className="primary" href="#contact">Get in touch <Icon name="arrow" /></a>
+                <p>From local government services to farm planning, I build tools that simplify everyday work.</p>
+              </header>
+              <a className="tools" href="#skills">
+                <span className="label"><small>TOOLBOX</small>Tools I work with</span>
+                <span className="marks">
+                  {["React", "TypeScript", "Node.js", "Python", "PostgreSQL", "VS Code"].map(name => (
+                    <span key={name}><ToolboxIcon name={name} />{name}</span>
+                  ))}
+                </span>
+              </a>
+              <section className="board" aria-label="Portfolio highlights">
+                <FeaturedProjects
+                  projects={featuredProjects}
+                  intervalMs={home.rotationIntervalMs}
+                  suspended={selectedProject !== null}
+                  renderImage={(project, onLoad, onError) => <ProjectImage project={project} loading="eager" onLoad={onLoad} onError={onError} />}
+                  onOpen={openProject}
+                />
+                <a href="#about">
+                  <b><i><Icon name="about" /></i>About me</b>
+                  <span>Computer Science graduate based in the Philippines.</span>
+                  <img className="art" src={desk} alt="" />
+                </a>
+                {liveSite && <button className="live-site" aria-haspopup="dialog" onClick={e => openProject(liveSite, e.currentTarget)}>
+                  <b><i><Icon name="web" /></i>Live website</b>
+                  <span>Municipality of Siniloan, Laguna</span>
+                  <img className="site" src={`${import.meta.env.BASE_URL}${liveSite.image}`} alt={liveSite.imageAlt} />
+                </button>}
+                <a className="cert" href="#certificates">
+                  <b><i><Icon name="certificate" /></i>Certificates</b>
+                  <span>{profile.certificates.length} webinars on cloud, AI and development.</span>
+                  <img className="medal" src={medal} alt="" />
+                </a>
+                <a className="skills" href="#skills">
+                  <b><i><Icon name="skills" /></i>Skills</b>
+                  <span className="skillRows">
+                    {[["Web development", "React"], ["Automation", "Playwright"], ["AI & data", "pandas"],
+                      ["Databases", "PostgreSQL"], ["Tools & design", "Figma"]].map(([label, icon]) => (
+                      <span key={label}><ToolboxIcon name={icon} />{label}<Icon name="next" /></span>
+                    ))}
+                  </span>
+                </a>
+                <div className="more wide">
+                  <b><i><Icon name="grid" /></i>More web projects</b>
+                  <div id="list">
+                    {home.moreProjects.map(({title, caption}) => {
+                      const project = projects.find(p => p.title === title);
+                      return project && (
+                        <button key={title} className="row" aria-haspopup="dialog" onClick={e => openProject(project, e.currentTarget)}>
+                          <ProjectIcon project={project} />
+                          <span><strong>{title}</strong>{caption}</span>
+                          <Icon name="arrow" />
+                        </button>
+                      );
+                    })}
                   </div>
-                  <FeaturedProjects
-                    projects={featuredProjects}
-                    intervalMs={home.rotationIntervalMs}
-                    suspended={selectedProject !== null}
-                    renderImage={(project, onLoad, onError) => <ProjectImage project={project} loading="eager" onLoad={onLoad} onError={onError} />}
-                    onOpen={openProject}
-                  />
-                </section>
-              </div>
-            ) : (
+                </div>
+              </section>
+            </>
+          ) : (
               <section className={`inner-page${page === "portfolio" ? " projects-page" : ""}`} key={page}>
                 <header className="page-heading">
                   <a className="back-link" href="#home" aria-label="Back to home" title="Back to home">
                     <Icon name="back" />
                   </a>
                   <div className="page-heading-copy">
-                    <h1>
-                      {
-                        {
-                          about: "About me",
-                          portfolio: "Projects",
-                          contact: "Contact",
-                          home: "",
-                        }[page]
-                      }
-                    </h1>
-                    {page === "portfolio" && <p>A selection of applications, experiments, and systems.</p>}
+                    <h1>{page === "about" ? "About me" : pageLabels[page]}</h1>
+                    {page === "portfolio" && <p>Web apps, automation tools and desktop software.</p>}
                   </div>
                 </header>
                 {page === "about" && (
@@ -623,7 +658,7 @@ export default function App() {
                         </div>
                       </div>
                     </div>
-                    <section className="about-toolbox" aria-labelledby="toolbox-heading">
+                    <section id="skills" tabIndex={-1} className="about-toolbox" aria-labelledby="toolbox-heading">
                       <h2 id="toolbox-heading">My toolbox</h2>
                       <div className="toolbox-groups">
                         {profile.skillGroups.map((group) => (
@@ -639,8 +674,8 @@ export default function App() {
                       </div>
                     </section>
                     {profile.certificates.length > 0 && (
-                    <section className="certificate-section" aria-labelledby="certificates-heading">
-                      <h2 id="certificates-heading">Certifications &amp; Trainings</h2>
+                    <section id="certificates" tabIndex={-1} className="certificate-section" aria-labelledby="certificates-heading">
+                      <h2 id="certificates-heading">Webinar certificates</h2>
                       <p className="certificate-intro">Certificates of participation from technical webinars.</p>
                         <ul className="certificate-list">
                           {profile.certificates.map((certificate) => (
@@ -733,7 +768,7 @@ export default function App() {
                 {page === "contact" && (
                   <div className="contact-panel">
                     <p>
-                      Email me about projects or job opportunities.
+                      {profile.status}. Email me about projects or job opportunities.
                     </p>
                     <div className="contact-actions">
                       <a className="primary-button" href={`mailto:${profile.email}`}>
@@ -768,37 +803,6 @@ export default function App() {
               </section>
             )}
           </main>
-          <footer className="console-footer">
-            <span className="console-copyright">
-              © {new Date().getFullYear()} {profile.name}
-            </span>
-            <nav className="dock" aria-label="Main navigation">
-              {pages.map((p) => (
-                <a
-                  key={p}
-                  href={`#${p}`}
-                  className={page === p ? "active" : ""}
-                  aria-label={pageLabels[p]}
-                  aria-current={page === p ? "page" : undefined}
-                  title={pageLabels[p]}
-                >
-                  <Icon name={p} />
-                  <span className="dock-label">{pageLabels[p]}</span>
-                </a>
-              ))}
-              <span className="dock-separator" />
-              <button
-                onClick={() => setTheme(theme === "light" ? "dark" : "light")}
-                aria-label={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-                title={`Switch to ${theme === "light" ? "dark" : "light"} theme`}
-                type="button"
-              >
-                <Icon name={theme === "light" ? "moon" : "sun"} />
-                <span className="dock-label">{theme === "light" ? "Dark" : "Light"}</span>
-              </button>
-            </nav>
-          </footer>
-        </div>
       </div>
       <ProjectDialog
         key={selectedProject?.title ?? "closed"}

@@ -11,24 +11,23 @@ Josh Andrew Esmade's personal CV and developer portfolio. Visitors can learn abo
 ## Capabilities and Constraints
 
 - Existing React, TypeScript, and Vite application in `CV_front/`.
-- Four hash-routed sections: Home, About me, Projects, and Contact.
+- Four hash-routed pages include Home, Projects, About and Contact.
 - Preserve profile copy, real project details, portrait, toolbox icons, certificates, résumé download, project filters and detail dialogs, and contact destinations.
-- Preserve a light/dark theme control and remember the preference for the console palette.
-- The user wants the new design applied across all pages, with a slimmer mobile frame.
+- Remember the visitor’s light or dark preference. Keep the existing storage key for returning visitors.
+- Skills and Certificates link to sections of About. The résumé alias still opens About.
 
 ## Brand Commitments
 
-The user selected and authorized the Pocket console concept: a beige outer frame, green LCD-style content area, chunky pixel borders, and a triangular menu cursor. The framed layout must make the previously empty desktop margins feel intentional. Retain the existing pixel heading typeface and handle `jaesmade`.
+Use the blue portfolio layout selected from the local preview. Keep the portrait and @jaesmade identity visible. Lead with web projects and keep automation and desktop tools accessible in Projects.
 
 ## Evidence on Hand
 
-- Real profile and project content in `CV_front/src/data/portfolio.ts`.
-- Existing portrait, locally hosted fonts, toolbox marks, résumé PDF, and project artwork in the app.
-- Approved concept: panel A, Pocket console, of the retro concept board. The other two panels were not selected.
+- Profile, skills, project details and editorial selections live in CV_front/src/data/portfolio.ts.
+- The app ships its own portrait, illustrations, project screenshots, toolbox marks, résumé and certificates.
+- The portfolio-preview folder records the original concept. Use the React app as the current implementation.
 
 ## Product Principles
 
-- Present the real CV immediately and keep section navigation direct.
-- Preserve factual content while applying the approved visual direction.
-- Make the console frame useful on large screens and compact on mobile.
-- Keep keyboard navigation, readable text, and responsive layouts.
+- Make the work easy to inspect before asking visitors to get in touch.
+- Preserve factual descriptions and real links. Identify webinar participation accurately.
+- Support keyboard navigation, reduced motion and compact phone layouts.
