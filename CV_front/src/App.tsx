@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import Icon from "./components/Icon";
 import desk from "./assets/desk.svg";
 import medal from "./assets/medal.svg";
 import { home, profile, projects as catalog, type Project } from "./data/portfolio";
@@ -31,53 +32,6 @@ const getPage = (): Page => {
   if (hash === "resume") return "about";
   return pages.includes(hash as Page) ? (hash as Page) : "home";
 };
-function Icon({ name }: { name: string }) {
-  const paths: Record<string, string> = {
-    skills: "M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
-    arrow: "M5 19 19 5M6 5h13v13",
-    grid: "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",
-    home: "m3 10 9-7 9 7v11h-6v-7H9v7H3Z",
-    back: "M20 12H4m7-7-7 7 7 7",
-    previous: "m15 5-7 7 7 7",
-    next: "m9 5 7 7-7 7",
-    about: "M20 21v-2a7 7 0 0 0-14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z",
-    location: "M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
-    calendar: "M4 5h16v15H4ZM8 3v4m8-4v4M4 10h16",
-    education: "m2 8 10-5 10 5-10 5ZM6 10v7c4 3 8 3 12 0v-7M22 8v9",
-    portfolio: "M3 7h18v14H3ZM8 7V3h8v4M3 12h18M10 12v3h4v-3",
-    folder: "M3 5h5V4h4v2h9v14H3ZM3 9h18",
-    resume: "M14 2H5v20h14V7ZM14 2v6h5M8 12h8M8 16h8",
-    download: "M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5",
-    certificate: "M4 3h16v14H4ZM8 7h8M8 11h3M14 15l-2 7 4-2 4 2-2-7M19 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
-    contact: "M3 5h18v14H3ZM3 5l9 8 9-8",
-    close: "M5 5l14 14M19 5 5 19",
-    copy: "M9 9h12v12H9ZM5 15H3V3h12v2",
-    sun: "M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z",
-    moon: "M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z",
-    people: "M14 21v-2a4 4 0 0 0-8 0v2M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM18 5a3 3 0 0 1 0 6M18 15a4 4 0 0 1 4 4v2",
-    chart: "M3 21h18M5 17v-5h3v5M11 17V8h3v9M17 17V3h3v14",
-    leaf: "M20 4C10 3 3 8 4 15c1 6 10 7 14 0 2-4 2-8 2-11ZM5 20 16 9",
-    web: "M3 4h18v16H3ZM3 9h18M7 6.5h.01M11 6.5h.01",
-    cart: "M2 3h3l3 13h11l3-9H6M9 20h.01M18 20h.01",
-    star: "m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.9-6.2-3.3-6.2 3.3L10 14.2 5 9.3l6.9-1Z",
-    fork: "M6 3v4a3 3 0 0 0 3 3h7a3 3 0 0 1 3 3v4M6 17v4M3 4a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM16 18a3 3 0 1 0 6 0 3 3 0 0 0-6 0ZM3 19a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z",
-  };
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.6"
-      strokeLinecap="square"
-      strokeLinejoin="miter"
-      aria-hidden="true"
-    >
-      <path d={paths[name]} />
-    </svg>
-  );
-}
 function SocialIcon({ name }: { name: string }) {
   const paths: Record<string, string> = {
     GitHub: "M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.097c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z",
@@ -440,17 +394,18 @@ function AboutPage() {
   return (
     <div className="about-grid">
       <div className="about-profile">
-        <div className="about-portrait">
+        <picture className="about-portrait">
+          <source media="(min-width: 1121px)" srcSet={desk} />
           <img
             className="about-photo"
             src={profile.photo}
-            alt={`Portrait of ${profile.name}`}
+            alt=""
             width="1112"
             height="1414"
             loading="lazy"
             decoding="async"
           />
-        </div>
+        </picture>
         <ul className="profile-facts" aria-label="Profile details">
           <li><Icon name="about" /><span>{profile.role}</span></li>
           <li><Icon name="location" /><span>{profile.location}</span></li>
@@ -537,7 +492,7 @@ function CertificatesPage() {
                   rel="noreferrer"
                   aria-label={`View certificate: ${certificate.title} (opens in a new tab)`}
                 >
-                  View certificate
+                  View certificate <Icon name="arrow" />
                 </a>
               )}
               {certificate.credentialUrl && (
@@ -616,7 +571,10 @@ export default function App() {
       <div className="shell">
         <aside>
           <a className="identity" href="#home">
-            <img className="portrait" src={profile.photo} alt="" />
+            <div className="portrait-wrap">
+              <img className="portrait" src={profile.photo} alt={`Portrait of ${profile.name}`} />
+              <span className="availability" role="img" aria-label={profile.status} title={profile.status} />
+            </div>
             <div><strong>{profile.name}</strong><span>@{profile.handle}</span></div>
           </a>
           <div className="social">
@@ -638,20 +596,20 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <a className="download" href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`} download>
-            <Icon name="download" />Download résumé
+          <a className="download" aria-label="Download résumé" title="Download résumé" href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`} download>
+            <Icon name="download" /><span>Download résumé</span>
           </a>
         </aside>
         <main ref={mainRef} id="main" aria-label={pageLabels[page]} tabIndex={-1}>
           {page === "home" ? (
             <>
               <header className="hero">
-                <h1>I build web apps<span>.</span></h1>
+                <h1>I build <span>web apps.</span></h1>
                 <a className="primary" href="#contact">Get in touch <Icon name="arrow" /></a>
                 <p>From local government services to farm planning, I build tools that simplify everyday work.</p>
               </header>
               <a className="tools" href="#skills">
-                <span className="label"><small>TOOLBOX</small>Tools I work with</span>
+                <span className="label">Tools I work with</span>
                 <span className="marks">
                   {["React", "TypeScript", "Node.js", "Python", "PostgreSQL", "VS Code"].map(name => (
                     <span key={name}><ToolboxIcon name={name} />{name}</span>
@@ -769,7 +727,8 @@ export default function App() {
                 {page === "contact" && (
                   <div className="contact-panel">
                     <p>
-                      {profile.status}. Email me about projects or job opportunities.
+                      <strong className="contact-status">{profile.status}</strong>
+                      Email me about projects or job opportunities.
                     </p>
                     <div className="contact-actions">
                       <a className="primary-button" href={`mailto:${profile.email}`}>
@@ -795,7 +754,7 @@ export default function App() {
                           rel="noreferrer"
                         >
                           <SocialIcon name={s.label} />
-                          {s.label}
+                          {s.label} <Icon name="arrow" />
                         </a>
                       ))}
                     </div>

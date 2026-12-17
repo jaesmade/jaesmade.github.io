@@ -173,6 +173,19 @@ test("theme preference survives reload", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Switch to light theme" })).toBeVisible();
 });
 
+test("featured controls wrap in both directions and toggle rotation", async ({ page }) => {
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "Featured project" });
+  await carousel.getByRole("button", { name: "Previous project" }).click();
+  await expect(carousel.getByRole("heading", { name: "Gaylingua" })).toBeVisible();
+  await expect(carousel.getByRole("img", { name: "Project 3 of 3" })).toBeVisible();
+  await carousel.getByRole("button", { name: "Next project" }).click();
+  await expect(carousel.getByRole("heading", { name: "HITOVEST" })).toBeVisible();
+  await carousel.getByRole("button", { name: "Resume automatic project rotation" }).click();
+  await carousel.getByRole("button", { name: "Pause automatic project rotation" }).click();
+  await expect(carousel.getByRole("button", { name: "Resume automatic project rotation" })).toBeVisible();
+});
+
 test("featured screenshot shows loading until a delayed image arrives", async ({ page }) => {
   let release!: () => void;
   const gate = new Promise<void>((resolve) => { release = resolve; });

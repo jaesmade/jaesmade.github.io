@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { home, type Project } from "../data/portfolio";
+import Icon from "./Icon";
 import "./FeaturedProjects.css";
 
 type FeaturedProjectsProps = {
@@ -84,6 +85,14 @@ export default function FeaturedProjects({
 
   if (!count) return null;
 
+  const move = (step: number) => {
+    const nextIndex = (visibleIndex + step + count) % count;
+    setVisitedProjects((visited) => new Set(visited).add(projects[visibleIndex].title));
+    setActiveIndex(nextIndex);
+    setAnnouncement(`${projects[nextIndex].title}, project ${nextIndex + 1} of ${count}`);
+  };
+  const rotationLabel = paused ? "Resume automatic project rotation" : "Pause automatic project rotation";
+
   return (
     <section
       ref={sectionRef}
@@ -98,7 +107,20 @@ export default function FeaturedProjects({
       }}
     >
       <div className="home-feature-header">
-        <b id={`${id}-heading`}><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6Q2 4 4 4H9l3 3h8q2 0 2 2v9q0 2-2 2H4q-2 0-2-2ZM2 10h20"/></svg></i>Featured project</b>
+        <b id={`${id}-heading`}><i><Icon name="folder" /></i>Featured project</b>
+        {count > 1 && (
+          <div className="home-feature-controls">
+            <button type="button" aria-label="Previous project" title="Previous project" onClick={() => move(-1)}>
+              <Icon name="previous" />
+            </button>
+            <button type="button" aria-label={rotationLabel} title={rotationLabel} onClick={() => setPaused(value => !value)}>
+              <Icon name={paused ? "play" : "pause"} />
+            </button>
+            <button type="button" aria-label="Next project" title="Next project" onClick={() => move(1)}>
+              <Icon name="next" />
+            </button>
+          </div>
+        )}
       </div>
       <div className="home-feature-stage" aria-live="off">
         {projects.map((project, index) => {
@@ -127,35 +149,18 @@ export default function FeaturedProjects({
                 tabIndex={active ? 0 : -1}
                 onClick={(event) => onOpen(project, event.currentTarget)}
               >
-                View project
+                View project <Icon name="arrow" />
               </button>
             </div>
           );
         })}
       </div>
-      <span className="home-feature-announcement" role="status" aria-live="polite" aria-atomic="true">{announcement}</span>
       {count > 1 && (
-        <div className="home-feature-controls">
-          <span className="home-feature-count" aria-label={`Project ${visibleIndex + 1} of ${count}`}>
-            {String(visibleIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
-          </span>
-          <button
-            type="button"
-            aria-label={paused ? "Resume automatic project rotation" : "Pause automatic project rotation"}
-            onClick={() => setPaused((value) => !value)}
-          >
-            {paused ? "Resume" : "Pause"}
-          </button>
-          <button type="button" onClick={() => {
-            const nextIndex = (visibleIndex + 1) % count;
-            setVisitedProjects((visited) => new Set(visited).add(projects[visibleIndex].title));
-            setActiveIndex(nextIndex);
-            setAnnouncement(`${projects[nextIndex].title}, project ${nextIndex + 1} of ${count}`);
-          }}>
-            Next project
-          </button>
+        <div className="home-feature-progress" role="img" aria-label={`Project ${visibleIndex + 1} of ${count}`}>
+          {projects.map((p, i) => <span key={p.title} className={i === visibleIndex ? "current" : undefined} />)}
         </div>
       )}
+      <span className="home-feature-announcement" role="status" aria-live="polite" aria-atomic="true">{announcement}</span>
     </section>
   );
 }
