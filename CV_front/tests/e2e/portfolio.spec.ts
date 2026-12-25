@@ -295,3 +295,21 @@ test("profile shows Philippine time and links to project experience", async ({ p
   await page.keyboard.press("Escape");
   await expect(website).toBeFocused();
 });
+
+test("reduced motion disables page, filter, theme and zoom transitions", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#portfolio");
+  await page.getByRole("button", { name: /^Web/ }).click();
+  await page.getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(page.locator("main section").first()).toHaveCSS("animation-name", "none");
+  await expect(page.getByRole("group", { name: "Choose a project" })).toHaveCSS("animation-name", "none");
+  await expect(page.locator("html")).toHaveCSS("transition-duration", "0s");
+  await page.getByRole("button", { name: "View project: SkillDis" }).click();
+  await page.getByRole("button", { name: /Enlarge screenshot/ }).click();
+  const image = page.getByRole("region", { name: "Enlarged screenshot" }).getByRole("img");
+  await expect(image).toHaveCSS("transition-duration", "0s");
+  await page.getByRole("button", { name: "Actual size" }).click();
+  await expect.poll(() => image.evaluate(el => el.clientWidth === (el as HTMLImageElement).naturalWidth)).toBe(true);
+  await page.getByRole("button", { name: "Fit width" }).click();
+  await expect(image).toHaveCSS("max-width", "100%");
+});

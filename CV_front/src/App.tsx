@@ -401,7 +401,7 @@ function ProjectsPage({ onOpen }: { onOpen: OpenProject }) {
         </div>
       </div>
       {visible.length ? (
-        <div className="work-grid" role="group" aria-label="Choose a project">
+        <div key={visible.map(p => p.slug).join(",")} className="work-grid" role="group" aria-label="Choose a project">
           {visible.map(p => <ProjectCard key={p.slug} project={p} onOpen={onOpen} />)}
         </div>
       ) : (

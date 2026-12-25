@@ -47,6 +47,7 @@ The home page leads with web projects. Navy text and cobalt controls sit on a co
 
 - Preserve visible keyboard focus and restore focus after closing dialogs. Support keyboard controls in tabs and screenshot galleries.
 - Pause automatic rotation during focus, hover, and project inspection. Respect reduced motion and provide previous, play or pause, and next controls.
+- Keep page, filter, card, zoom and theme transitions short and disable them with reduced motion.
 - Keep dark mode on the same layout. Use the lighter blue for text links and white text on filled cobalt actions.
 
 The runtime values live in CV_front/src/index.css and the component stylesheets.

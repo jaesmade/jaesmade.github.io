@@ -119,7 +119,9 @@ export default function ScreenshotViewer({ src, alt, title }: ScreenshotViewerPr
                 <button type="button" onClick={() => { setFailed(false); setAttempt((value) => value + 1); }}>Retry screenshot</button>
               </div>
             ) : (
-              <img key={`${src}-${attempt}`} src={src} alt={alt} decoding="async" onError={() => setFailed(true)} />
+              <img key={`${src}-${attempt}`} src={src} alt={alt} decoding="async"
+                onLoad={e => e.currentTarget.style.setProperty("--image-width", e.currentTarget.naturalWidth + "px")}
+                onError={() => setFailed(true)} />
             )}
           </div>
         </dialog>,

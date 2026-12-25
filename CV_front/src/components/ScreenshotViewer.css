@@ -108,7 +108,10 @@
   max-width: 100%;
   margin-inline: auto;
 }
-.screenshot-viewer-canvas.is-actual-size img { max-width: none; margin-inline: 0; }
+.screenshot-viewer-canvas.is-actual-size img { max-width: var(--image-width, none); }
+@media (prefers-reduced-motion: no-preference) {
+  .screenshot-viewer-canvas img { transition: max-width .2s ease; }
+}
 .screenshot-viewer-canvas:focus-visible { outline: 3px solid var(--focus); outline-offset: -4px; }
 .screenshot-viewer button:focus-visible { outline-offset: -4px; }
 .screenshot-viewer-sizes button[aria-pressed="true"]:focus-visible { outline-color: var(--on-accent); }

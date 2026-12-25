@@ -184,8 +184,8 @@ h1 span { color: var(--blue); }
   box-shadow: 0 5px 13px #15336621;
 }
 .primary svg { color: #bad3ff; }
-.primary svg, .row svg:last-child, .home-feature-action svg, .certificate-link svg { transition: transform .2s ease; }
-:is(.primary, .row, .home-feature-action, .certificate-link):hover svg:last-child { transform: translate(2px,-2px); }
+.primary svg, .row svg:last-child, .home-feature-action svg { transition: transform .2s ease; }
+:is(.primary, .row, .home-feature-action):hover svg:last-child { transform: translate(2px,-2px); }
 .primary:hover,[data-theme="dark"] .primary { background: #225edb; color: white; }
 .tools,.board { width: 100%; background: linear-gradient(115deg,var(--card),var(--wash)); border-radius: 23px; box-shadow: var(--panel-shadow); }
 .tools { padding: 9px 12px; gap: 15px; margin-bottom: 18px; border-radius: 18px; }
@@ -580,7 +580,6 @@ button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .
 .toolbox-group:first-child button, .toolbox-skills button:is(:hover,[aria-expanded=true]) { background: var(--chip); }
 .toolbox-skills button:is(:hover,[aria-expanded=true]) { border-color: var(--blue); }
 .toolbox-skills .toolbox-icon { width: 21px; height: 21px; transition: transform .18s ease; }
-.toolbox-skills button:is(:hover,:focus-visible) .toolbox-icon { transform: translateY(-2px) scale(1.09); }
 .skill-projects { grid-column: 1 / -1; padding-block: 12px 24px; min-width: 0; }
 .skill-projects [role=status] { font-weight: 650; margin-bottom: 16px; scroll-margin-block: 110px; }
 .text-link { font-size: var(--control-font-size); }
@@ -964,6 +963,34 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
 @media (max-width: 360px) {
   .about-profile { grid-template-columns: 1fr; }
   .about-portrait { width: min(100%, 180px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root, .inner-page :is(p, .toolbox-groups, .contact-panel, .about-grid, .work-filters label, select),
+  .identity :is(span, time), .marks, .board > *, .work-card, .project-tech-list li, .certificate-grid button {
+    transition: background-color .2s, color .2s, border-color .2s, box-shadow .2s, translate .2s;
+  }
+  .toolbox-skills button:is(:hover,:focus-visible) .toolbox-icon { transform: translateY(-2px) scale(1.09); }
+  .inner-page, .hero, .tools, .board, .skill-projects { animation: page-in .22s ease-out; }
+  .work-grid { animation: results-in .18s ease-out; }
+  .screenshot-viewer[open], .certificate-viewer[open], .project-dialog[open] { animation: viewer-in .17s ease-out; }
+  .certificate-canvas img { transition: width .18s ease-out, max-width .18s ease-out; }
+  @keyframes page-in {
+    from { opacity: .4; translate: 0 6px; }
+  }
+  @keyframes results-in {
+    from { opacity: .55; translate: 0 4px; }
+  }
+  @keyframes viewer-in {
+    from { opacity: .55; scale: .975; }
+  }
+  @media (hover: hover) {
+    .board > a:hover, .work-card:hover, .certificate-grid button:hover {
+      translate: 0 -3px;
+      box-shadow: 0 12px 28px -12px #10397f40;
+      border-color: color-mix(in srgb, var(--blue) 50%, var(--line));
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
