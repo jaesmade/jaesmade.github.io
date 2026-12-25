@@ -233,7 +233,7 @@ h1 span { color: var(--blue); }
   overflow: hidden;
   transition: border-color .2s, box-shadow .2s, color .2s;
 }
-.board > :is(button,a):hover, .tools:hover, .home-feature:has(.home-feature-action:hover) {
+.board > :hover, .tools:hover {
   border-color: color-mix(in srgb, var(--blue) 60%, var(--line));
   box-shadow: 0 6px 18px #10397f14;
 }
@@ -248,9 +248,13 @@ h1 span { color: var(--blue); }
 .board b i {
   flex: none;  width: 30px;
   height: 30px;
+  color: var(--blue);
+  background: var(--chip);
+  border-radius: 9px;
+}
+.board .home-feature b i {
   color: white;
   background: linear-gradient(145deg, #4688ff, #1754d5);
-  border-radius: 9px;
 }
 .board>:is(button,a)>span:not(.skillRows),.row span { font-size: 14px; color: var(--text); }
 .art,.medal,.site {
@@ -1017,7 +1021,7 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
     from { opacity: .55; scale: .975; }
   }
   @media (hover: hover) {
-    .board > a:hover, .work-card:hover, .certificate-grid button:hover {
+    .board > :hover, .work-card:hover, .certificate-grid button:hover {
       translate: 0 -3px;
       box-shadow: 0 12px 28px -12px #10397f40;
       border-color: color-mix(in srgb, var(--blue) 50%, var(--line));

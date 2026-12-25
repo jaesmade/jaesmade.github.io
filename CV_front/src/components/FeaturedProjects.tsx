@@ -142,7 +142,7 @@ export default function FeaturedProjects({
               <h3 id={titleId}>{project.title}</h3>
               <p>{project.summary}</p>
               <button
-                className="text-link home-feature-action"
+                className="home-feature-action"
                 type="button"
                 aria-haspopup="dialog"
                 aria-label={`View project: ${project.title}`}
