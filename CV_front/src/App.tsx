@@ -706,7 +706,7 @@ export default function App() {
               <a className="tools" href="#skills">
                 <span className="label">Tools I work with</span>
                 <span className="marks">
-                  {["React", "TypeScript", "Node.js", "Python", "PostgreSQL", "VS Code"].map(name => (
+                  {["ChatGPT", "TypeScript", "Node.js", "Python", "PostgreSQL", "VS Code"].map(name => (
                     <span key={name}><ToolboxIcon name={name} />{name}</span>
                   ))}
                 </span>
