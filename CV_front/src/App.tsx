@@ -474,17 +474,61 @@ function AboutPage() {
   );
 }
 
-function SkillsPage() {
+const primaryStack = ["React", "TypeScript", "JavaScript", "Python", "PostgreSQL"];
+const skillSections = [
+  { title: "Primary stack", skills: primaryStack },
+  ...profile.skillGroups.map(group => ({
+    ...group, skills: group.skills.filter(skill => !primaryStack.includes(skill)),
+  })),
+];
+
+function projectsFor(skill: string) {
+  if (skill === "GitHub" || skill === "Git") return projects.filter(p => p.repository);
+  return projects.filter(p => p.tech.includes(skill === "HTML5" ? "HTML" : skill));
+}
+
+function SkillsPage({ onOpen }: { onOpen: OpenProject }) {
+  const [selected, setSelected] = useState("");
+  const matches = projectsFor(selected);
+  const active = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    active.current?.scrollIntoView({ block: "nearest" });
+  }, [selected]);
+
   return (
     <div className="toolbox-groups">
-      {profile.skillGroups.map((group) => (
+      {skillSections.map(group => (
         <div className="toolbox-group" key={group.title}>
           <h2>{group.title}</h2>
           <ul className="toolbox-skills">
-            {group.skills.map((skill) => (
-              <li key={skill}><ToolboxIcon name={skill} />{skill}</li>
-            ))}
+            {group.skills.map(skill => {
+              const count = projectsFor(skill).length;
+              return (
+                <li key={skill}>
+                  <button type="button" aria-expanded={selected === skill} aria-label={skill}
+                    onClick={() => setSelected(selected === skill ? "" : skill)}>
+                    <ToolboxIcon name={skill} />{skill}
+                    {count > 0 && <span aria-hidden="true">{count}</span>}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
+          {group.skills.includes(selected) && (
+            <section className="skill-projects" aria-label={selected + " projects"}>
+              <div ref={active} role="status">
+                {matches.length
+                  ? `${matches.length} ${matches.length === 1 ? "project" : "projects"} using ${selected}`
+                  : `No published projects list ${selected} yet.`}
+              </div>
+              {matches.length ? (
+                <div className="work-grid">
+                  {matches.map(p => <ProjectCard key={p.slug} project={p} onOpen={onOpen} />)}
+                </div>
+              ) : <a className="text-link" href="#portfolio">Browse all projects</a>}
+            </section>
+          )}
         </div>
       ))}
     </div>
@@ -706,12 +750,13 @@ export default function App() {
                   </a>
                   <div className="page-heading-copy">
                     <h1>{page === "about" ? "About me" : pageLabels[page]}</h1>
+                    {page === "skills" && <p>Choose a skill to see related projects. The numbers show how many use it.</p>}
                     {page === "certificates" && <p>Certificates of participation from technical webinars.</p>}
                     {page === "portfolio" && <p>Web apps, automation tools and desktop software.</p>}
                   </div>
                 </header>
                 {page === "about" && <AboutPage />}
-                {page === "skills" && <SkillsPage />}
+                {page === "skills" && <SkillsPage onOpen={openProject} />}
                 {page === "certificates" && <CertificatesPage />}
                 {page === "portfolio" && <ProjectsPage onOpen={openProject} />}
                 {page === "contact" && (

@@ -239,3 +239,21 @@ test("search and technology filters work with project links and history", async 
   await page.keyboard.press("Escape");
   await expect(page).toHaveURL(/#portfolio$/);
 });
+
+test("skills reveal related projects and restore the selection after closing", async ({ page }) => {
+  await page.goto("/#skills");
+  const python = page.getByRole("button", { name: "Python", exact: true });
+  await python.click();
+  const region = page.getByRole("region", { name: "Python projects" });
+  await expect(region.getByRole("article")).toHaveCount(3);
+  const excel = region.getByRole("button", { name: /View project: Excel/ });
+  await excel.click();
+  await expect(page).toHaveURL(/#portfolio\/excel-arranger$/);
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/#skills$/);
+  await expect(excel).toBeFocused();
+  await page.getByRole("button", { name: "Electron" }).click();
+  await expect(page.getByRole("article", { name: "Screen Assistant" })).toBeVisible();
+  await page.getByRole("button", { name: "Figma" }).click();
+  await expect(page.getByRole("status")).toContainText("No published projects");
+});

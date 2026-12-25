@@ -531,21 +531,34 @@ button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-4) var(--space-6);
+  gap: 8px;
   list-style: none;
   margin: 0;
-  padding: var(--space-6) 0 var(--space-6) var(--space-5);
+  padding: 18px 0;
 }
-.toolbox-skills li {
-  display: inline-flex;
+.toolbox-skills button {
+  display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-height: 44px;
   font-size: var(--type-small);
-  line-height: var(--reading-leading);
-  min-height: 28px;
+  font-weight: 550;
 }
-.toolbox-skills .toolbox-icon { width: 24px; height: 24px; }
-.toolbox-skills li { font-weight: 500; }
+.toolbox-skills button span {
+  color: var(--blue);
+  font-size: 12px;
+  font-weight: 700;
+}
+.toolbox-group:first-child h2 { color: var(--blue); }
+.toolbox-group:first-child button, .toolbox-skills button:is(:hover,[aria-expanded=true]) { background: var(--chip); }
+.toolbox-skills button:is(:hover,[aria-expanded=true]) { border-color: var(--blue); }
+.toolbox-skills .toolbox-icon { width: 21px; height: 21px; transition: transform .18s ease; }
+.toolbox-skills button:is(:hover,:focus-visible) .toolbox-icon { transform: translateY(-2px) scale(1.09); }
+.skill-projects { grid-column: 1 / -1; padding-block: 12px 24px; min-width: 0; }
+.skill-projects [role=status] { font-weight: 650; margin-bottom: 16px; scroll-margin-block: 110px; }
 .text-link { font-size: var(--control-font-size); }
 .toolbox-icon { display: inline-block; width: 20px; height: 20px; flex-shrink: 0; }
 .toolbox-icon-brand { object-fit: contain; }
@@ -954,7 +967,7 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .about-education { gap: var(--space-3); }
   .toolbox-group { grid-template-columns: 1fr; padding-block: var(--space-3); }
   .toolbox-group h2 { padding: 0 0 var(--space-2); }
-  .toolbox-skills { padding: 0; gap: var(--space-2) var(--space-4); }
+  .toolbox-skills { padding: 0; }
   .toolbox-skills .toolbox-icon { width: 20px; height: 20px; }
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-select .filters button { gap: var(--space-1); padding-inline: var(--space-2); }

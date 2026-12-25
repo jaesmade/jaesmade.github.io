@@ -9,7 +9,7 @@ export type Certificate = {
 };
 
 const skillGroups = [
-  { title: "Web", skills: ["HTML5", "CSS", "JavaScript", "React", "TypeScript", "Node.js", "Express", "Python", "PHP", "ASP.NET"] },
+  { title: "Web", skills: ["HTML5", "CSS", "JavaScript", "React", "TypeScript", "Node.js", "Express", "Electron", "Python", "PHP", "ASP.NET"] },
   { title: "Automation", skills: ["Playwright", "Selenium", "n8n", "PowerShell"] },
   { title: "Machine Learning, AI, & Data Tools", skills: ["ChatGPT", "pandas", "NLP", "openpyxl", "xlrd"] },
   { title: "Databases", skills: ["MySQL", "SQLite", "PostgreSQL", "MongoDB", "Redis", "Supabase"] },
