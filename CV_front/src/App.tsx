@@ -385,7 +385,7 @@ function ProjectsPage({ onOpen }: { onOpen: OpenProject }) {
   const [tech, setTech] = useState("");
   const matches = projects.filter(p =>
     (!tech || p.tech.includes(tech)) &&
-    [p.title, p.description, p.summary, ...p.tech].some(value => value.toLowerCase().includes(query.toLowerCase().trim()))
+    [p.title, p.slug, p.description, p.summary, ...p.tech].some(value => value.toLowerCase().includes(query.toLowerCase().trim()))
   );
   const visible = matches.filter(p => category === "All" || p.category === category);
   const reset = () => { setCategory("All"); setQuery(""); setTech(""); };

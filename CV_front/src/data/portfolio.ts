@@ -150,6 +150,42 @@ export type Project = {
 // Optional repository counts appear in the project summary. Never invent links.
 export const projects: Project[] = [
   {
+    slug: "kr-sn-wkr",
+    title: "Siniloan Seasonal Worker Program",
+    summary: "Track online and walk-in applications for farm work in South Korea.",
+    problem: "When people register both online and at the municipal desk, staff need to spot duplicate applications and keep one interview queue.",
+    category: "Web",
+    image: "projects/kr-sn-wkr/01-home.webp",
+    imageAlt: "Siniloan recruitment portal with the Yanggu-gun schedule and document requirements",
+    icon: "projects/siniloan/siniloan-seal-icon.webp",
+    screenshots: [
+      { src: "projects/kr-sn-wkr/01-home.webp", alt: "Open recruitment round for agricultural workers in Yanggu-gun, South Korea", caption: "Recruitment schedule" },
+      { src: "projects/kr-sn-wkr/02-applications.webp", alt: "Demo applicant dashboard with a printable slip and a link for walk-in registrations", caption: "Applicant dashboard" },
+      { src: "projects/kr-sn-wkr/03-workspace.webp", alt: "Staff workspace showing round dates, the interview venue and registration controls", caption: "Staff workspace" },
+      { src: "projects/kr-sn-wkr/04-desk.webp", alt: "Registration desk with applicant lookup beside the interview queue", caption: "Registration and check-in" },
+      { src: "projects/kr-sn-wkr/05-screening.webp", alt: "Screening queue showing pending and completed checks for sample applicant numbers", caption: "Screening queue" },
+      { src: "projects/kr-sn-wkr/06-panel.webp", alt: "Panel review showing priority applicants and their screening, interview and selection status", caption: "Panel selection" },
+    ],
+    description: "Applicants in Siniloan keep one number from registration through check-in, screening and interviews. They can print a slip and view their own result after the panel releases it.",
+    approach: "Django and PostgreSQL connect each application to a recruitment round. Staff see tasks for their assigned roles, and interviewers record independent scorecards.",
+    tech: ["Python", "Django", "PostgreSQL", "JavaScript", "Docker"],
+    repository: { url: "https://github.com/jaesmade/kr-sn-wkr" },
+    details: [
+      {
+        heading: "Local demonstration",
+        body: "The screenshots show a local recruitment round with fictional records. The demo uses a local outbox for email and SMS notices.",
+      },
+      {
+        heading: "One record per applicant",
+        body: "Staff review possible matches before issuing a number. Walk-in applicants can later link their registration to an online account without losing their original number.",
+      },
+      {
+        heading: "From check-in to selection",
+        body: "The queue follows arrival order. Screening and interviews can finish in either order, but both must be complete before the panel can select an applicant. The panel records its reasons and releases results privately.",
+      },
+    ],
+  },
+  {
     slug: "excel-arranger",
     summary: "Combine spreadsheets, review duplicates and split records into worksheets.",
     problem: "Inconsistent names and repeated records make merging workbooks error-prone.",
@@ -602,7 +638,7 @@ export const projects: Project[] = [
 
 // Homepage editorial choices reference real projects in the portfolio above.
 export const home = {
-  featuredProjects: ["HITOVEST", "SkillDis", "Gaylingua"],
+  featuredProjects: ["HITOVEST", "SkillDis", "Siniloan Seasonal Worker Program", "Gaylingua"],
   moreProjects: [
     { title: "SkillDis", caption: "Accessible job matching" },
     { title: "Gaylingua", caption: "Swardspeak language learning" },

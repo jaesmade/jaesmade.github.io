@@ -169,7 +169,7 @@ test("featured controls wrap in both directions and toggle rotation", async ({ p
   const carousel = page.getByRole("region", { name: "Featured project" });
   await carousel.getByRole("button", { name: "Previous project" }).click();
   await expect(carousel.getByRole("heading", { name: "Gaylingua" })).toBeVisible();
-  await expect(carousel.getByRole("img", { name: "Project 3 of 3" })).toBeVisible();
+  await expect(carousel.getByRole("img", { name: "Project 4 of 4" })).toBeVisible();
   await carousel.getByRole("button", { name: "Next project" }).click();
   await expect(carousel.getByRole("heading", { name: "HITOVEST" })).toBeVisible();
   await carousel.getByRole("button", { name: "Resume automatic project rotation" }).click();
@@ -225,7 +225,7 @@ test("featured screenshot keeps its error visible after the placeholder loads", 
 test("search and technology filters work with project links and history", async ({ page }) => {
   await page.goto("/#portfolio");
   await page.getByLabel("Technology", { exact: true }).selectOption("Python");
-  await expect(page.getByRole("article")).toHaveCount(3);
+  await expect(page.getByRole("article")).toHaveCount(4);
   await page.getByRole("searchbox").fill("fish");
   await expect(page.getByRole("article")).toHaveCount(1);
   await page.getByRole("button", { name: "View project: HITOVEST" }).click();
@@ -240,12 +240,42 @@ test("search and technology filters work with project links and history", async 
   await expect(page).toHaveURL(/#portfolio$/);
 });
 
+test("seasonal worker project links to GitHub and shows all six demo views", async ({ page }) => {
+  const title = "Siniloan Seasonal Worker Program";
+  const repo = "https://github.com/jaesmade/kr-sn-wkr";
+  await page.goto("/");
+  const featured = page.getByRole("region", { name: "Featured project" });
+  const next = featured.getByRole("button", { name: "Next project" });
+  await next.click();
+  await next.click();
+  await expect(featured.getByRole("heading", { name: title })).toBeVisible();
+
+  await page.goto("/#portfolio");
+  await page.getByRole("searchbox").fill("kr-sn-wkr");
+  const card = page.getByRole("article", { name: title });
+  await expect(card.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+  await card.getByRole("button", { name: /View project/ }).click();
+  await expect(page).toHaveURL(/#portfolio\/kr-sn-wkr$/);
+  const dialog = page.getByRole("dialog", { name: title });
+  const gallery = dialog.getByRole("region", { name: title + " screenshots" });
+  for (let i = 1; i <= 6; i++) {
+    if (i > 1) await gallery.getByRole("button", { name: "Next screenshot" }).click();
+    await expect(gallery.getByText(i + " / 6")).toBeVisible();
+    const image = gallery.getByRole("img");
+    await expect(image).toHaveAttribute("src", new RegExp("kr-sn-wkr/0" + i + "-"));
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBe(1440);
+  }
+  await dialog.getByRole("tab", { name: "Details & links" }).click();
+  await expect(dialog.getByText(/fictional records/)).toBeVisible();
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+});
+
 test("skills reveal related projects and restore the selection after closing", async ({ page }) => {
   await page.goto("/#skills");
   const python = page.getByRole("button", { name: "Python", exact: true });
   await python.click();
   const region = page.getByRole("region", { name: "Python projects" });
-  await expect(region.getByRole("article")).toHaveCount(3);
+  await expect(region.getByRole("article")).toHaveCount(4);
   const excel = region.getByRole("button", { name: /View project: Excel/ });
   await excel.click();
   await expect(page).toHaveURL(/#portfolio\/excel-arranger$/);
