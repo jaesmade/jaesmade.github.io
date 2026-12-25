@@ -429,9 +429,9 @@ svg { flex-shrink: 0; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 .inner-page { font-size: 16px; }
 .inner-page :is(h2,h3) { line-height: 1.35; }
-button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .certificate-link, .filter-count { border-radius: 10px; }
+button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .filter-count { border-radius: 10px; }
 .contact-socials a { display: flex; gap: 8px; align-items: center; font-weight: 600; min-height: 40px; }
-.contact-socials a svg:last-child, .certificate-link svg { width: 16px; height: 16px; }
+.contact-socials a svg:last-child { width: 16px; height: 16px; }
 .contact-socials a:hover { color: var(--blue); }
 .about-grid, .toolbox-groups, .contact-panel, dialog { border-radius: 20px; box-shadow: var(--panel-shadow); }
 .inner-page :is(.about-grid,.toolbox-groups,.contact-panel) { background: var(--card); border: 1px solid var(--line); padding: clamp(16px,2vw,32px); }
@@ -938,6 +938,7 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .toolbox-group { grid-template-columns: 1fr; padding-block: var(--space-3); }
   .toolbox-group h2 { padding: 0 0 var(--space-2); }
   .toolbox-skills { padding: 0; }
+  .toolbox-skills button { padding-inline: 8px; gap: 6px; font-size: 13px; }
   .toolbox-skills .toolbox-icon { width: 20px; height: 20px; }
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .project-select .filters button { gap: var(--space-1); padding-inline: var(--space-2); }

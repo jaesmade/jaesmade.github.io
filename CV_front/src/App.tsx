@@ -153,6 +153,11 @@ function ProjectGallery({ project }: { project: Project }) {
 function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [copy, setCopy] = useState("Copy link");
+  useEffect(() => {
+    if (copy === "Copy link") return;
+    const timer = window.setTimeout(() => setCopy("Copy link"), 3000);
+    return () => window.clearTimeout(timer);
+  }, [copy]);
   const bodyRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"overview" | "explore">("overview");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -209,41 +214,41 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
           </button>
         </header>
         <div className="project-toolbar">
-        <div className="project-dialog-tabs" role="tablist" aria-label="Project information">
-          {(["overview", "explore"] as const).map((tab, index) => (
-            <button
-              key={tab}
-              ref={(element) => { tabRefs.current[index] = element; }}
-              id={`project-tab-${tab}`}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab}
-              aria-controls={`project-panel-${tab}`}
-              tabIndex={activeTab === tab ? 0 : -1}
-              onClick={() => setActiveTab(tab)}
-              onKeyDown={(event) => {
-                let nextIndex: number;
-                if (event.key === "ArrowRight" || event.key === "ArrowLeft") nextIndex = 1 - index;
-                else if (event.key === "Home") nextIndex = 0;
-                else if (event.key === "End") nextIndex = 1;
-                else return;
-                event.preventDefault();
-                setActiveTab(nextIndex === 0 ? "overview" : "explore");
-                tabRefs.current[nextIndex]?.focus();
-              }}
-            >
-              {tab === "overview" ? "Overview" : "Details & links"}
-            </button>
-          ))}
-        </div>
-        <button className="share-project" type="button" aria-label="Copy project link" onClick={async () => {
-          try {
-            await navigator.clipboard.writeText(location.href);
-            setCopy("Copied");
-          } catch {
-            setCopy("Copy the address bar URL");
-          }
-        }}><Icon name="copy" /><span className={copy === "Copy link" ? "share-label" : "share-feedback"} aria-live="polite">{copy}</span></button>
+          <div className="project-dialog-tabs" role="tablist" aria-label="Project information">
+            {(["overview", "explore"] as const).map((tab, index) => (
+              <button
+                key={tab}
+                ref={(element) => { tabRefs.current[index] = element; }}
+                id={`project-tab-${tab}`}
+                type="button"
+                role="tab"
+                aria-selected={activeTab === tab}
+                aria-controls={`project-panel-${tab}`}
+                tabIndex={activeTab === tab ? 0 : -1}
+                onClick={() => setActiveTab(tab)}
+                onKeyDown={(event) => {
+                  let nextIndex: number;
+                  if (event.key === "ArrowRight" || event.key === "ArrowLeft") nextIndex = 1 - index;
+                  else if (event.key === "Home") nextIndex = 0;
+                  else if (event.key === "End") nextIndex = 1;
+                  else return;
+                  event.preventDefault();
+                  setActiveTab(nextIndex === 0 ? "overview" : "explore");
+                  tabRefs.current[nextIndex]?.focus();
+                }}
+              >
+                {tab === "overview" ? "Overview" : "Details & links"}
+              </button>
+            ))}
+          </div>
+          <button className="share-project" type="button" aria-label="Copy project link" onClick={async () => {
+            try {
+              await navigator.clipboard.writeText(location.href);
+              setCopy("Copied");
+            } catch {
+              setCopy("Copy the address bar URL");
+            }
+          }}><Icon name="copy" /><span className={copy === "Copy link" ? "share-label" : "share-feedback"} aria-live="polite">{copy}</span></button>
         </div>
         <div className="project-dialog-body" ref={bodyRef}>
           <section

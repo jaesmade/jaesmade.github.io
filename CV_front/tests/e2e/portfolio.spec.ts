@@ -313,3 +313,23 @@ test("reduced motion disables page, filter, theme and zoom transitions", async (
   await page.getByRole("button", { name: "Fit width" }).click();
   await expect(image).toHaveCSS("max-width", "100%");
 });
+
+test("small phones show the full filter and temporary share feedback", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.clock.install();
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      value: { writeText: (url: string) => sessionStorage.setItem("test-link", url) },
+    });
+  });
+  await page.goto("/#portfolio");
+  const filter = page.getByLabel("Technology", { exact: true });
+  expect(await filter.evaluate(el => el.clientWidth)).toBeGreaterThan(220);
+  await page.getByRole("button", { name: "View project: HITOVEST" }).click();
+  const share = page.getByRole("button", { name: "Copy project link" });
+  await share.click();
+  await expect(share).toContainText("Copied");
+  expect(await page.evaluate(() => sessionStorage.getItem("test-link"))).toBe(page.url());
+  await page.clock.fastForward(3100);
+  await expect(share).toContainText("Copy link");
+});
