@@ -405,12 +405,15 @@ test("small phones show the full filter and temporary share feedback", async ({ 
 test("sidebar and About preview the same downloadable résumé", async ({ page }) => {
   const file = "Josh-Andrew-Esmade-Resume.pdf";
   await page.goto("/");
+  const pdfUrl = new URL(file, page.url()).href;
+  const previewUrl = new URL(file.replace(".pdf", ".webp"), page.url()).href;
   const trigger = page.locator("aside").getByRole("button", { name: "Preview résumé" });
-  await expect(page.locator("aside a[download]")).toHaveAttribute("href", "/" + file);
+  await expect(page.locator("aside a[download]")).toHaveJSProperty("href", pdfUrl);
   await trigger.focus();
   await page.keyboard.press("Enter");
   const viewer = page.getByRole("dialog", { name: "Résumé" });
   const image = viewer.getByRole("img");
+  await expect(image).toHaveJSProperty("src", previewUrl);
   await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(2000);
   const width = await image.evaluate(el => el.clientWidth);
   await viewer.getByRole("button", { name: "Zoom in" }).click();
@@ -418,9 +421,11 @@ test("sidebar and About preview the same downloadable résumé", async ({ page }
   await viewer.getByRole("button", { name: "Reset zoom" }).click();
   await viewer.getByRole("button", { name: "Enter fullscreen" }).click();
   await viewer.getByRole("button", { name: "Exit fullscreen" }).click();
-  await expect(viewer.getByRole("link", { name: "Open PDF" })).toHaveAttribute("href", "/" + file);
+  await expect(viewer.getByRole("link", { name: "Open PDF" })).toHaveJSProperty("href", pdfUrl);
+  const download = viewer.getByRole("link", { name: "Download" });
+  await expect(download).toHaveJSProperty("href", pdfUrl);
   const downloaded = page.waitForEvent("download");
-  await viewer.getByRole("link", { name: "Download" }).click();
+  await download.click();
   expect((await downloaded).suggestedFilename()).toBe(file);
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
@@ -428,10 +433,10 @@ test("sidebar and About preview the same downloadable résumé", async ({ page }
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/#about");
   const card = page.getByRole("main").getByRole("button", { name: "Preview résumé" });
-  await expect(page.locator("main a[download]")).toHaveAttribute("href", "/" + file);
+  await expect(page.locator("main a[download]")).toHaveJSProperty("href", pdfUrl);
   await card.click();
   await expect(viewer).toBeVisible();
-  await expect(image).toHaveAttribute("src", "/" + file.replace(".pdf", ".webp"));
+  await expect(image).toHaveJSProperty("src", previewUrl);
   await expect.poll(() => viewer.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   await viewer.getByRole("button", { name: "Close résumé" }).click();
   await expect(card).toBeFocused();
