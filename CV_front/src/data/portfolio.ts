@@ -35,11 +35,34 @@ export const profile = {
     { label: "Facebook", url: "https://www.facebook.com/joshandrew.esmade/" },
     { label: "LinkedIn", url: "https://www.linkedin.com/in/josh-andrew-esmade-6367b43a9/" },
   ],
+  experience: [
+    {
+      role: "IT Staff / Web Developer",
+      organization: "Municipality of Siniloan, ICT Office",
+      period: "Jan 2026 – Present",
+      summary: "I redesigned the municipal website, built the data request system and helped develop the employee portal.",
+      projects: ["siniloan-data-management", "siniloan-digital-governance", "municipal-siniloan"],
+    },
+    {
+      role: "Freelance Developer",
+      period: "May 2025 – Dec 2025",
+      summary: "I built a job platform with workplace accommodation filters and a Swardspeak dictionary that works offline.",
+      projects: ["skilldis", "gaylingua"],
+    },
+    {
+      role: "IT Assistant",
+      organization: "First Laguna Electric Cooperative, Inc. (FLECO)",
+      period: "Mar 2025 – Jun 2025",
+      summary: "I updated electricity rates and board listings on the website, supported staff and helped with billing inquiries.",
+      projects: [],
+    },
+  ],
   education: [
     {
       degree: "Bachelor of Science in Computer Science",
       school: "Laguna State Polytechnic University",
       detail: "Major in Intelligent Systems",
+      graduated: "July 2025",
     },
   ],
   skills: skillGroups.flatMap((group) => group.skills),
@@ -447,6 +470,7 @@ export const projects: Project[] = [
   },
   {
     slug: "siniloan-digital-governance",
+    contribution: "I helped build the TypeScript and MongoDB portal for employee records, leave approvals and travel order tracking.",
     summary: "Manage staff accounts, leave approvals and travel orders in one municipal portal.",
     problem: "Staff and administrators need to track requests across multiple municipal offices.",
     title: "Siniloan Digital Governance Platform",

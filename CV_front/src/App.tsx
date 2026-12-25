@@ -479,12 +479,32 @@ function AboutPage({ onOpen }: { onOpen: OpenProject }) {
         {profile.about.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        <h2 className="timeline-heading">Education &amp; experience</h2>
+        <h2 className="timeline-heading">Experience &amp; education</h2>
         <div className="timeline">
+          {profile.experience.map(job => (
+            <section key={job.role} aria-label={job.role}>
+              <Icon name="portfolio" />
+              <div>
+                <span className="timeline-date">{job.period}</span>
+                <h3>{job.role}</h3>
+                {job.organization && <p className="timeline-employer">{job.organization}</p>}
+                <p>{job.summary}</p>
+                {job.projects.map(slug => {
+                  const project = projects.find(p => p.slug === slug);
+                  return project && (
+                    <button key={slug} type="button" aria-haspopup="dialog" onClick={e => onOpen(project, e.currentTarget)}>
+                      {project.title} <Icon name="next" />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          ))}
           <section aria-label="Education">
             <Icon name="education" />
             {profile.education.map(education => (
               <div key={education.degree}>
+                <span className="timeline-date">Graduated {education.graduated}</span>
                 <h3>{education.degree}</h3>
                 <p>{education.school}<br />{education.detail}</p>
               </div>
@@ -496,18 +516,6 @@ function AboutPage({ onOpen }: { onOpen: OpenProject }) {
               <h3>Technical webinars</h3>
               <p>March–May 2025 · Koenig</p>
               <a href="#certificates">View participation certificates <Icon name="next" /></a>
-            </div>
-          </section>
-          <section>
-            <Icon name="portfolio" />
-            <div>
-              <h3>Municipal web development</h3>
-              <p>I redesigned Siniloan’s municipal website and built request forms and spreadsheet imports for its data management system.</p>
-              {projects.filter(p => p.slug === "municipal-siniloan" || p.slug === "siniloan-data-management").map(p => (
-                <button key={p.slug} type="button" aria-haspopup="dialog" onClick={e => onOpen(p, e.currentTarget)}>
-                  {p.title} <Icon name="next" />
-                </button>
-              ))}
             </div>
           </section>
         </div>

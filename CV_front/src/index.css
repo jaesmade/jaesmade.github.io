@@ -520,6 +520,8 @@ button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .
   border-left: 2px solid var(--line);
 }
 .timeline section > svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; color: var(--blue); background: var(--chip); }
+.timeline-date { font-size: 13px; color: var(--blue); font-weight: 650; }
+.timeline .timeline-employer { color: var(--ink); font-weight: 550; margin-bottom: 6px; }
 .timeline h3 { font-size: 16px; margin: 4px 0; }
 .timeline p { margin: 0; font-size: var(--type-small); line-height: 1.7; }
 .timeline :is(a,button) {

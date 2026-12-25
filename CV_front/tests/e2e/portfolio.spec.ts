@@ -289,6 +289,10 @@ test("profile shows Philippine time and links to project experience", async ({ p
   await expect(clock).toHaveText(/8:16 AM PHT/i);
   await expect(page.getByRole("main")).toContainText("Intelligent Systems");
   await expect(page.getByRole("main")).not.toContainText(/\d{1,2} \(\w+ \d+, \d{4}\)/);
+  await expect(page.getByRole("region", { name: "Education" })).toContainText("Graduated July 2025");
+  await expect(page.getByRole("region", { name: "IT Staff / Web Developer" })).toContainText("Jan 2026 – Present");
+  await expect(page.getByRole("region", { name: "Freelance Developer" })).toContainText("May 2025 – Dec 2025");
+  await expect(page.getByRole("region", { name: "IT Assistant" })).toContainText("Mar 2025 – Jun 2025");
   const website = page.getByRole("button", { name: "Municipal Siniloan Website" });
   await website.click();
   await expect(page.getByRole("dialog", { name: "Municipal Siniloan Website" })).toBeVisible();
