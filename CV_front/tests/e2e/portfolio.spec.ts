@@ -169,7 +169,7 @@ test("featured controls wrap in both directions and toggle rotation", async ({ p
   const carousel = page.getByRole("region", { name: "Featured project" });
   await carousel.getByRole("button", { name: "Previous project" }).click();
   await expect(carousel.getByRole("heading", { name: "Gaylingua" })).toBeVisible();
-  await expect(carousel.getByRole("img", { name: "Project 4 of 4" })).toBeVisible();
+  await expect(carousel.getByRole("img", { name: "Project 5 of 5" })).toBeVisible();
   await carousel.getByRole("button", { name: "Next project" }).click();
   await expect(carousel.getByRole("heading", { name: "HITOVEST" })).toBeVisible();
   await carousel.getByRole("button", { name: "Resume automatic project rotation" }).click();
@@ -268,6 +268,40 @@ test("seasonal worker project links to GitHub and shows all six demo views", asy
   await dialog.getByRole("tab", { name: "Details & links" }).click();
   await expect(dialog.getByText(/fictional records/)).toBeVisible();
   await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+});
+
+test("Signal connects the featured carousel, AI filter, gallery and n8n skill", async ({ page }) => {
+  const repo = "https://github.com/jaesmade/signal-aichatbot";
+  await page.goto("/");
+  const carousel = page.getByRole("region", { name: "Featured project" });
+  const previous = carousel.getByRole("button", { name: "Previous project" });
+  await previous.click();
+  await previous.click();
+  await expect(carousel.getByRole("heading", { name: "Signal" })).toBeVisible();
+
+  await page.goto("/#portfolio");
+  await page.getByRole("button", { name: /^AI \/ Data/ }).click();
+  await page.getByRole("searchbox").fill("signal-aichatbot");
+  const card = page.getByRole("article", { name: "Signal" });
+  await expect(card.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+  await card.getByRole("button", { name: "View project: Signal" }).click();
+  await expect(page).toHaveURL(/#portfolio\/signal-aichatbot$/);
+  const dialog = page.getByRole("dialog", { name: "Signal" });
+  const gallery = dialog.getByRole("region", { name: "Signal screenshots" });
+  for (const [index, caption] of ["Performance dashboard", "Local model chat", "Request log", "Device monitor"].entries()) {
+    if (index) await gallery.getByRole("button", { name: "Next screenshot" }).click();
+    await expect(gallery.getByText(caption, { exact: true })).toBeVisible();
+    const image = gallery.getByRole("img");
+    await expect(image).toHaveAttribute("src", new RegExp("signal-aichatbot/0" + (index + 1) + "-"));
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(1200);
+  }
+  await dialog.getByRole("tab", { name: "Details & links" }).click();
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+  await page.keyboard.press("Escape");
+  await expect(card.getByRole("button")).toBeFocused();
+  await page.goto("/#skills");
+  await page.getByRole("button", { name: "n8n", exact: true }).click();
+  await expect(page.getByRole("region", { name: "n8n projects" }).getByRole("article", { name: "Signal" })).toBeVisible();
 });
 
 test("skills reveal related projects and restore the selection after closing", async ({ page }) => {

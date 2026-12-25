@@ -150,6 +150,40 @@ export type Project = {
 // Optional repository counts appear in the project summary. Never invent links.
 export const projects: Project[] = [
   {
+    slug: "signal-aichatbot",
+    title: "Signal",
+    summary: "Chat with local AI models and compare response times and GPU memory use.",
+    problem: "A slow reply is hard to investigate when the conversation, model settings and hardware readings are in separate tools.",
+    category: "AI / Data",
+    image: "projects/signal-aichatbot/01-overview.webp",
+    imageAlt: "Signal dashboard with response times, token counts and the active LocalAI model",
+    icon: "projects/signal-aichatbot/mark.svg",
+    screenshots: [
+      { src: "projects/signal-aichatbot/01-overview.webp", alt: "Signal dashboard showing nine sample requests, a response time chart and the Qwen model runtime", caption: "Performance dashboard" },
+      { src: "projects/signal-aichatbot/02-chat.webp", alt: "A conversation about webhooks and polling with model, timing and token counts beneath each reply", caption: "Local model chat" },
+      { src: "projects/signal-aichatbot/03-requests.webp", alt: "Searchable request log with status, response time, generated tokens and peak GPU memory for each prompt", caption: "Request log" },
+      { src: "projects/signal-aichatbot/04-device.webp", alt: "CPU and GPU readings above a table of recent requests and hardware warnings", caption: "Device monitor" },
+    ],
+    description: "Signal pairs each reply with the model that generated it, its response time and its token count. Open any request in the log to review the conversation that produced it.",
+    approach: "A Node.js server discovers installed models through LocalAI and sends each prompt through an n8n workflow. SQLite keeps the chat history and request metrics together across Docker restarts.",
+    tech: ["Node.js", "JavaScript", "LocalAI", "n8n", "SQLite", "Docker"],
+    repository: { url: "https://github.com/jaesmade/signal-aichatbot" },
+    details: [
+      {
+        heading: "Switch models within a conversation",
+        body: "Choose an installed model for the next reply. Signal keeps earlier messages visible and warns when the next request will omit older exchanges to fit the context limit.",
+      },
+      {
+        heading: "Investigate a slow reply",
+        body: "Compare response times over 24 hours, 7 days or 30 days. Search the request log by prompt or filter by status, then reopen the original chat to inspect or retry a failed message.",
+      },
+      {
+        heading: "Local demo",
+        body: "These screenshots show sample conversations with Qwen3 1.7B in Docker. The device monitor shows live CPU and GPU readings when the optional collectors are enabled.",
+      },
+    ],
+  },
+  {
     slug: "kr-sn-wkr",
     title: "Siniloan Seasonal Worker Program",
     summary: "Track online and walk-in applications for farm work in South Korea.",
@@ -638,7 +672,7 @@ export const projects: Project[] = [
 
 // Homepage editorial choices reference real projects in the portfolio above.
 export const home = {
-  featuredProjects: ["HITOVEST", "SkillDis", "Siniloan Seasonal Worker Program", "Gaylingua"],
+  featuredProjects: ["HITOVEST", "SkillDis", "Siniloan Seasonal Worker Program", "Signal", "Gaylingua"],
   moreProjects: [
     { title: "SkillDis", caption: "Accessible job matching" },
     { title: "Gaylingua", caption: "Swardspeak language learning" },

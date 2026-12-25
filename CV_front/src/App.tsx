@@ -770,7 +770,7 @@ export default function App() {
                     <h1>{page === "about" ? "About me" : pageLabels[page]}</h1>
                     {page === "skills" && <p>Choose a skill to see related projects. The numbers show how many use it.</p>}
                     {page === "certificates" && <p>Certificates of participation from technical webinars.</p>}
-                    {page === "portfolio" && <p>Web apps, automation tools and desktop software.</p>}
+                    {page === "portfolio" && <p>Web apps, AI tools, automation and desktop software.</p>}
                   </div>
                 </header>
                 {page === "about" && <AboutPage onOpen={openProject} onPreview={() => setResumeOpen(true)} />}

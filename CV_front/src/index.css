@@ -971,6 +971,7 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .toolbox-skills button { padding-inline: 8px; gap: 6px; font-size: 13px; }
   .toolbox-skills .toolbox-icon { width: 20px; height: 20px; }
   .filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .filters button:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .project-select .filters button { gap: var(--space-1); padding-inline: var(--space-2); }
   .filter-count { min-width: 20px; min-height: 20px; }
   .contact-panel p { font-size: var(--type-body); }

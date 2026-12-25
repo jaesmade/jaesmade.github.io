@@ -1,0 +1,11 @@
+{
+  "origin": "Signal local demo: overview",
+  "repository": "https://github.com/jaesmade/signal-aichatbot",
+  "capturedAt": "2026-12-25T08:37:46.623Z",
+  "viewport": {
+    "width": 1440,
+    "height": 730
+  },
+  "sampleData": true,
+  "conversion": "Chromium WebP screenshot, quality 94. Sample chats with the local model in a temporary Signal database."
+}
