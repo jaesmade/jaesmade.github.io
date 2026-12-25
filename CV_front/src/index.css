@@ -143,7 +143,7 @@ nav {
   display: grid;
   gap: 5px;
 }
-nav a,.download {
+nav a {
   padding: 11px 15px;
   border-radius: 11px;
   gap: 14px;
@@ -164,7 +164,11 @@ nav a[aria-current]::after {
   background: currentColor;
   border-radius: 50%;
 }
-.download { margin-top: 16px; font-weight: 600; align-self: start; color: var(--blue); }
+.resume-actions { display: flex; width: 100%; margin-top: 16px; color: var(--blue); }
+.resume-actions :is(button,a) { min-height: 44px; border-radius: 10px; font-weight: 600; }
+.resume-actions button { flex: 1; padding-inline: 12px 4px; gap: 8px; white-space: nowrap; font-size: 14px; }
+.resume-actions a { width: 44px; justify-content: center; }
+.resume-actions :is(button,a):hover { background: var(--chip); }
 .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 12px; }
 h1 {
   margin: 0;
@@ -308,8 +312,8 @@ h1 span { color: var(--blue); }
   .availability { border-width: 2px; }
   nav a[aria-current]::after { display: none; }
   .portrait { width: 64px; }
-  .social,.download { margin: 0; }
-  .download { align-self: center; }
+  .social { margin: 0; }
+  .resume-actions { width: auto; margin: 0; }
   nav { order: 4; justify-content: space-between; padding: 4px 0; margin-top: 14px; }
   nav a { padding: 10px; gap: 6px; }
 }
@@ -325,7 +329,8 @@ h1 span { color: var(--blue); }
   .shell { padding: 16px; }
   .social { margin-left: auto; gap: 5px; }
   .social>a { display: none; }
-  .download { font-size: 13px; gap: 5px; padding: 8px; margin-left: 8px; }
+  .resume-actions { margin-left: 8px; gap: 5px; font-size: 13px; }
+  .resume-actions button { padding-inline: 8px; }
   .social > button { width: 40px; height: 40px; }
   .hero h1 { font-size: clamp(32px, 9.6vw, 50px); }
   nav a svg { display: none; }
@@ -349,17 +354,20 @@ h1 span { color: var(--blue); }
 
 }
 
-@media (max-width: 520px) {
-  aside { margin-bottom: 22px; }
-  .download {
+@media (max-width: 600px) {
+  .resume-actions :is(button,a) {
     justify-content: center;
     border-radius: 50%;
     background: var(--card);
     border: 1px solid var(--line);
     width: 40px;
-    height: 40px;
+    min-height: 40px;
   }
-  .download span { display: none; }
+  .resume-actions span { display: none; }
+}
+
+@media (max-width: 520px) {
+  aside { margin-bottom: 22px; }
   .portrait { width: 48px; border-width: 2px; }
   .availability { width: 12px; right: 1px; bottom: 1px; }
   .identity { gap: 9px; }
@@ -370,6 +378,10 @@ h1 span { color: var(--blue); }
   .board { padding: 8px; }
   .board > * { padding: 15px; }
   .marks span { font-size: 11px; }
+}
+
+@media (max-width: 379px) {
+  .resume-actions a { display: none; }
 }
 
 @media (max-width:350px) {
@@ -436,19 +448,36 @@ button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .
 .about-grid, .toolbox-groups, .contact-panel, dialog { border-radius: 20px; box-shadow: var(--panel-shadow); }
 .inner-page :is(.about-grid,.toolbox-groups,.contact-panel) { background: var(--card); border: 1px solid var(--line); padding: clamp(16px,2vw,32px); }
 .about-photo, .about-portrait { border-radius: 12px; }
-.resume-download {
-  padding: 12px;
+.resume-card {
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 14px;
+  font-weight: 650;
+}
+.resume-card button { display: block; width: 100%; }
+.resume-card button:focus-visible, .resume-download:focus-visible { outline-offset: -3px; }
+.resume-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.85;
+  object-fit: cover;
+  object-position: top;
+  mask-image: linear-gradient(black 72%, transparent);
+}
+.resume-card button span, .resume-download {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  background: var(--chip);
-  border-radius: 12px;
-  color: var(--blue);
-  font-size: 14px;
+  gap: 8px;
+  padding: 10px 6px;
+  min-height: 44px;
 }
-.resume-format { margin-left: 6px; }
-
+.resume-card svg { width: 18px; height: 18px; color: var(--blue); }
+.resume-card button:hover { color: var(--blue); }
+.resume-download { background: var(--chip); color: var(--blue); }
+.resume-download:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 @media print {
   aside,.skip-link,.back-link,.hero a,.home-feature-controls { display: none; }
@@ -930,9 +959,8 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .profile-facts { gap: var(--space-2); }
   .profile-facts li { gap: var(--space-2); }
   .profile-facts svg { width: 16px; height: 16px; }
-  .about-profile .resume-download { grid-column: 1 / -1; min-height: 56px; gap: var(--space-2); padding: var(--space-2); }
-  .resume-download-icon { width: var(--space-6); height: var(--space-6); }
-  .resume-download-icon svg { width: 24px; height: 24px; }
+  .resume-card { grid-column: 1 / -1; }
+  .resume-card img { max-height: 145px; }
   .about-story { border-left: 0; border-top: 1px solid var(--line); padding: var(--space-6) 0 0; }
   .about-story > h2 { font-size: clamp(15px, 4.2vw, 21px); }
   .about-actions { align-items: flex-start; }
@@ -976,8 +1004,8 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .toolbox-skills button:is(:hover,:focus-visible) .toolbox-icon { transform: translateY(-2px) scale(1.09); }
   .inner-page, .hero, .tools, .board, .skill-projects { animation: page-in .22s ease-out; }
   .work-grid { animation: results-in .18s ease-out; }
-  .screenshot-viewer[open], .certificate-viewer[open], .project-dialog[open] { animation: viewer-in .17s ease-out; }
-  .certificate-canvas img { transition: width .18s ease-out, max-width .18s ease-out; }
+  .screenshot-viewer[open], .document-viewer[open], .project-dialog[open] { animation: viewer-in .17s ease-out; }
+  .document-canvas img { transition: width .18s ease-out, max-width .18s ease-out; }
   @keyframes page-in {
     from { opacity: .4; translate: 0 6px; }
   }

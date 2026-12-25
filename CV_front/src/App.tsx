@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { previewImage, resumeFile, resumeUrl } from "./data/documents";
+import DocumentViewer from "./components/DocumentViewer";
 import CertificatesPage from "./components/CertificatesPage";
 import Icon from "./components/Icon";
 import desk from "./assets/desk.svg";
@@ -440,7 +442,7 @@ function LocalTime() {
   </time>;
 }
 
-function AboutPage({ onOpen }: { onOpen: OpenProject }) {
+function AboutPage({ onOpen, onPreview }: { onOpen: OpenProject; onPreview: () => void }) {
   return (
     <div className="about-grid">
       <div className="about-profile">
@@ -461,17 +463,15 @@ function AboutPage({ onOpen }: { onOpen: OpenProject }) {
           <li><Icon name="location" /><span>{profile.location}</span></li>
           <li><Icon name="portfolio" /><span>{profile.status}</span></li>
         </ul>
-        <a
-          className="resume-download"
-          href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`}
-          download="Josh-Andrew-Esmade-Resume.pdf"
-        >
-          <span className="resume-download-icon"><Icon name="resume" /></span>
-          <span className="resume-download-copy">
-            <strong>Download résumé</strong>
-            <small className="resume-format">(PDF)</small>
-          </span>
-        </a>
+        <div className="resume-card">
+          <button type="button" aria-haspopup="dialog" onClick={onPreview}>
+            <img src={previewImage(resumeFile, true)} loading="lazy" alt="" />
+            <span>Preview résumé <Icon name="expand" /></span>
+          </button>
+          <a className="resume-download" href={resumeUrl} download>
+            <Icon name="download" /> Download résumé (PDF)
+          </a>
+        </div>
       </div>
       <div className="about-story">
         <h2>{profile.name}</h2>
@@ -593,6 +593,7 @@ function SkillsPage({ onOpen }: { onOpen: OpenProject }) {
 
 export default function App() {
   const [page, setPage] = useState<Page>(getPage);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(projectFromUrl);
   const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mainRef = useRef<HTMLElement>(null);
@@ -619,6 +620,7 @@ export default function App() {
   useEffect(() => {
     const update = () => {
       if (location.hash === "#main") return;
+      setResumeOpen(false);
       const project = projectFromUrl();
       const next = project && history.state?.projectOrigin || getPage();
       setSelectedProject(project);
@@ -683,9 +685,15 @@ export default function App() {
               </a>
             ))}
           </nav>
-          <a className="download" aria-label="Download résumé" title="Download résumé" href={`${import.meta.env.BASE_URL}Josh-Andrew-Esmade-Resume.pdf`} download>
-            <Icon name="download" /><span>Download résumé</span>
-          </a>
+          <div className="resume-actions">
+            <button type="button" aria-label="Preview résumé" title="Preview résumé" aria-haspopup="dialog"
+              onClick={() => setResumeOpen(true)}>
+              <Icon name="resume" /><span>Preview résumé</span>
+            </button>
+            <a href={resumeUrl} download aria-label="Download résumé" title="Download résumé">
+              <Icon name="download" />
+            </a>
+          </div>
         </aside>
         <main ref={mainRef} id="main" aria-label={pageLabels[page]} tabIndex={-1}>
           {page === "home" ? (
@@ -707,7 +715,7 @@ export default function App() {
                 <FeaturedProjects
                   projects={featuredProjects}
                   intervalMs={home.rotationIntervalMs}
-                  suspended={selectedProject !== null}
+                  suspended={selectedProject !== null || resumeOpen}
                   renderImage={(project, onLoad, onError) => <ProjectImage project={project} loading="eager" onLoad={onLoad} onError={onError} />}
                   onOpen={openProject}
                 />
@@ -765,7 +773,7 @@ export default function App() {
                     {page === "portfolio" && <p>Web apps, automation tools and desktop software.</p>}
                   </div>
                 </header>
-                {page === "about" && <AboutPage onOpen={openProject} />}
+                {page === "about" && <AboutPage onOpen={openProject} onPreview={() => setResumeOpen(true)} />}
                 {page === "skills" && <SkillsPage onOpen={openProject} />}
                 {page === "certificates" && <CertificatesPage />}
                 {page === "portfolio" && <ProjectsPage onOpen={openProject} />}
@@ -809,6 +817,15 @@ export default function App() {
             )}
           </main>
       </div>
+      {resumeOpen && (
+        <DocumentViewer
+          kind="résumé"
+          title="Résumé"
+          file={resumeFile}
+          alt={profile.name + " — Web development and automation résumé"}
+          onClose={() => setResumeOpen(false)}
+        />
+      )}
       <ProjectDialog
         key={selectedProject?.title ?? "closed"}
         project={selectedProject}
