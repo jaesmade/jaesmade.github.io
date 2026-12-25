@@ -11,7 +11,7 @@ test("home links to separate About, Skills and Certificates pages", async ({ pag
 
   const education = main.getByRole("region", { name: "Education" });
   const automation = main.getByRole("heading", { name: "Automation" });
-  const certificates = main.getByRole("link", { name: /View certificate:/ });
+  const certificates = main.getByRole("button", { name: /View certificate:/ });
 
   await main.getByRole("link", { name: /About me/ }).click();
   await expect(education).toBeVisible();
@@ -256,4 +256,26 @@ test("skills reveal related projects and restore the selection after closing", a
   await expect(page.getByRole("article", { name: "Screen Assistant" })).toBeVisible();
   await page.getByRole("button", { name: "Figma" }).click();
   await expect(page.getByRole("status")).toContainText("No published projects");
+});
+
+test("certificate previews zoom, expand, download and return focus", async ({ page }) => {
+  await page.goto("/#certificates");
+  const trigger = page.getByRole("button", { name: "View certificate: AWS Cloud Essentials" });
+  await expect(trigger).toContainText("May 30, 2025");
+  await trigger.click();
+  const viewer = page.getByRole("dialog", { name: "AWS Cloud Essentials" });
+  const image = viewer.getByRole("img");
+  await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(2000);
+  const width = await image.evaluate(el => el.clientWidth);
+  await viewer.getByRole("button", { name: "Zoom in" }).click();
+  await expect.poll(() => image.evaluate(el => el.clientWidth)).toBeGreaterThan(width);
+  await viewer.getByRole("button", { name: "Reset zoom" }).click();
+  await viewer.getByRole("button", { name: "Enter fullscreen" }).click();
+  await viewer.getByRole("button", { name: "Exit fullscreen" }).click();
+  await expect(viewer.getByRole("link", { name: "Open PDF" })).toHaveAttribute("href", /aws-cloud-essentials\.pdf$/);
+  const downloaded = page.waitForEvent("download");
+  await viewer.getByRole("link", { name: "Download" }).click();
+  expect((await downloaded).suggestedFilename()).toBe("aws-cloud-essentials.pdf");
+  await page.keyboard.press("Escape");
+  await expect(trigger).toBeFocused();
 });

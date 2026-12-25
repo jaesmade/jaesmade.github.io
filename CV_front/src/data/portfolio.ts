@@ -3,9 +3,8 @@ export type Certificate = {
   id: string;
   title: string;
   issuer: string;
-  issued?: string;
-  file?: string;
-  credentialUrl?: string;
+  issued: string;
+  file: string;
 };
 
 const skillGroups = [
@@ -53,49 +52,49 @@ export const profile = {
       id: "aws-cloud-essentials",
       title: "AWS Cloud Essentials",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "May 30, 2025",
       file: "certificates/aws-cloud-essentials.pdf",
     },
     {
       id: "github-for-youth",
       title: "GitHub for Youth",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "May 30, 2025",
       file: "certificates/github-for-youth.pdf",
     },
     {
       id: "whats-new-in-java-21",
       title: "What's New in Java 21 - Boost Performance & Write Cleaner Code",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "May 30, 2025",
       file: "certificates/whats-new-in-java-21.pdf",
     },
     {
       id: "implementing-devops-in-aws",
       title: "Implementing DevOps in AWS",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "May 29, 2025",
       file: "certificates/implementing-devops-in-aws.pdf",
     },
     {
       id: "microsoft-copilot-studio-for-developer",
       title: "Microsoft Copilot Studio for Developer",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "May 29, 2025",
       file: "certificates/microsoft-copilot-studio-for-developer.pdf",
     },
     {
       id: "generative-ai-for-developers",
       title: "Generative AI for Developers",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "March 26, 2025",
       file: "certificates/generative-ai-for-developers.pdf",
     },
     {
       id: "basics-of-api-testing",
       title: "Basics of API Testing",
       issuer: "Koenig",
-      issued: "2025",
+      issued: "March 25, 2025",
       file: "certificates/basics-of-api-testing.pdf",
     },
   ] as Certificate[],

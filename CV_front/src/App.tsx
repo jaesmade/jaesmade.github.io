@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import CertificatesPage from "./components/CertificatesPage";
 import Icon from "./components/Icon";
 import desk from "./assets/desk.svg";
 import medal from "./assets/medal.svg";
@@ -532,52 +533,6 @@ function SkillsPage({ onOpen }: { onOpen: OpenProject }) {
         </div>
       ))}
     </div>
-  );
-}
-
-function CertificatesPage() {
-  if (!profile.certificates.length) return <p className="certificates-empty">No certificates to display.</p>;
-  return (
-    <ul className="certificate-list">
-      {profile.certificates.map((certificate) => (
-        <li className="certificate-item" key={certificate.id}>
-          <span className="certificate-icon"><Icon name="certificate" /></span>
-          <div className="certificate-details">
-            <h2>{certificate.title}</h2>
-            <div className="certificate-meta">
-              <span>{certificate.issuer}</span>
-              {certificate.issued && <span>{certificate.issued}</span>}
-            </div>
-          </div>
-          {(certificate.file || certificate.credentialUrl) && (
-            <div className="certificate-actions">
-              {certificate.file && (
-                <a
-                  className="certificate-link"
-                  href={`${import.meta.env.BASE_URL}${certificate.file}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`View certificate: ${certificate.title} (opens in a new tab)`}
-                >
-                  View certificate <Icon name="arrow" />
-                </a>
-              )}
-              {certificate.credentialUrl && (
-                <a
-                  className="certificate-link"
-                  href={certificate.credentialUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={`Verify credential: ${certificate.title} (opens in a new tab)`}
-                >
-                  Verify credential
-                </a>
-              )}
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
   );
 }
 
