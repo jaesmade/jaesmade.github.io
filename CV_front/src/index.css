@@ -83,6 +83,21 @@ aside { justify-content: center; align-self: start; position: sticky; top: 24px;
   aside { position: static; }
 }
 .identity { text-align: center; gap: 12px; }
+.identity time { display: block; color: var(--text); font-size: 12px; font-variant-numeric: tabular-nums; margin-top: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .availability::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    border: 1px solid var(--available);
+    animation: available 3.5s ease-out infinite;
+  }
+  @keyframes available {
+    0% { transform: scale(1); opacity: .7; }
+    55%, 100% { transform: scale(1.9); opacity: 0; }
+  }
+}
 .portrait-wrap { position: relative; }
 .availability {
   position: absolute;
@@ -493,23 +508,32 @@ button, .primary-button, .secondary-button, .back-link, .project-dialog-media, .
 .about-story > h2 { font-size: clamp(16px, 1.8vw, 23px); line-height: 1.7; margin-bottom: var(--space-4); }
 .about-story .about-intro { font-size: clamp(18px, 1.7vw, 22px); line-height: 1.6; color: var(--ink); margin-bottom: var(--space-5); }
 .about-story > p { margin-bottom: var(--space-4); }
-.about-education {
+.about-story .timeline-heading { border-top: 1px solid var(--line); padding-top: 20px; font-size: 19px; }
+.timeline section { position: relative; display: grid; grid-template-columns: 36px 1fr; gap: 14px; }
+.timeline section:not(:last-child) { padding-bottom: 22px; }
+.timeline section:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 36px;
+  bottom: 0;
+  left: 17px;
+  border-left: 2px solid var(--line);
+}
+.timeline section > svg { width: 36px; height: 36px; padding: 8px; border-radius: 50%; color: var(--blue); background: var(--chip); }
+.timeline h3 { font-size: 16px; margin: 4px 0; }
+.timeline p { margin: 0; font-size: var(--type-small); line-height: 1.7; }
+.timeline :is(a,button) {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  border-top: 1px solid var(--line);
-  padding-top: var(--space-5);
-  margin-top: var(--space-6);
+  align-items: center;
+  gap: 4px;
+  min-height: 40px;
+  color: var(--blue);
+  font-size: 14px;
+  text-align: left;
+  font-weight: 650;
 }
-.about-education > svg { width: 28px; height: 28px; color: var(--blue); }
-.about-education h3 {
-  font-size: var(--type-body);
-  line-height: 1.6;
-  margin: 0 0 var(--space-1);
-  font-weight: 750;
-  color: var(--ink);
-}
-.about-education p { margin: 0; font-size: var(--type-small); line-height: 1.7; }
+.timeline :is(a,button):hover { text-decoration: underline; text-underline-offset: 4px; }
+.timeline :is(a,button) svg { width: 16px; flex-shrink: 0; }
 .about-actions {
   display: flex;
   flex-wrap: wrap;
@@ -912,7 +936,6 @@ main:focus-visible h1 { text-decoration: underline; text-decoration-color: var(-
   .about-story > h2 { font-size: clamp(15px, 4.2vw, 21px); }
   .about-actions { align-items: flex-start; }
   .about-actions .primary-button { width: 100%; }
-  .about-education { gap: var(--space-3); }
   .toolbox-group { grid-template-columns: 1fr; padding-block: var(--space-3); }
   .toolbox-group h2 { padding: 0 0 var(--space-2); }
   .toolbox-skills { padding: 0; }

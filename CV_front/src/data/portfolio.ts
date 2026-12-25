@@ -25,12 +25,10 @@ export const profile = {
   location: "Philippines",
   email: "jaesmade@gmail.com",
   status: "Open to opportunities",
-  age: "25 (Jul 9, 2001)",
-  intro:
-    "I build web apps and automation tools that simplify everyday work.",
+  intro: "I’m Josh, a Computer Science graduate specializing in Intelligent Systems. I build web apps and automate repetitive work.",
   about: [
-    "I’m an automation enthusiast and a Computer Science graduate specializing in Intelligent Systems from Laguna State Polytechnic University. I’m drawn to finding simpler ways to get things done through code.",
-    "I enjoy exploring browser automation, scripting, and data workflows to take the repetition out of everyday tasks. My goal is to build practical, reliable tools that save time and let people focus on work that needs their attention.",
+    "I like starting with a task someone has to repeat. When I built the spreadsheet import for Siniloan, I added a preview so staff could catch duplicate entries and fix mistakes before saving.",
+    "That’s what draws me to automation. A good tool takes care of the repetitive steps and lets people decide what needs their attention.",
   ],
   socials: [
     { label: "GitHub", url: "https://github.com/jaesmade" },

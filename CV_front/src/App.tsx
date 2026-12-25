@@ -414,7 +414,28 @@ function ProjectsPage({ onOpen }: { onOpen: OpenProject }) {
   );
 }
 
-function AboutPage() {
+const philippineTime = new Intl.DateTimeFormat("en-PH", {
+  timeZone: "Asia/Manila", hour: "numeric", minute: "2-digit", hour12: true,
+});
+
+function LocalTime() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    let timer: number;
+    const tick = () => {
+      setNow(new Date());
+      timer = window.setTimeout(tick, 60000 - Date.now() % 60000);
+    };
+    tick();
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  return <time dateTime={now.toISOString()} title="Philippine time">
+    {philippineTime.format(now)} PHT
+  </time>;
+}
+
+function AboutPage({ onOpen }: { onOpen: OpenProject }) {
   return (
     <div className="about-grid">
       <div className="about-profile">
@@ -433,7 +454,7 @@ function AboutPage() {
         <ul className="profile-facts" aria-label="Profile details">
           <li><Icon name="about" /><span>{profile.role}</span></li>
           <li><Icon name="location" /><span>{profile.location}</span></li>
-          <li><Icon name="calendar" /><span>{profile.age}</span></li>
+          <li><Icon name="portfolio" /><span>{profile.status}</span></li>
         </ul>
         <a
           className="resume-download"
@@ -453,17 +474,38 @@ function AboutPage() {
         {profile.about.map((p) => (
           <p key={p}>{p}</p>
         ))}
-        <section className="about-education" aria-label="Education">
-          <Icon name="education" />
-          <div>
-            {profile.education.map((education) => (
+        <h2 className="timeline-heading">Education &amp; experience</h2>
+        <div className="timeline">
+          <section aria-label="Education">
+            <Icon name="education" />
+            {profile.education.map(education => (
               <div key={education.degree}>
                 <h3>{education.degree}</h3>
                 <p>{education.school}<br />{education.detail}</p>
               </div>
             ))}
-          </div>
-        </section>
+          </section>
+          <section>
+            <Icon name="certificate" />
+            <div>
+              <h3>Technical webinars</h3>
+              <p>March–May 2025 · Koenig</p>
+              <a href="#certificates">View participation certificates <Icon name="next" /></a>
+            </div>
+          </section>
+          <section>
+            <Icon name="portfolio" />
+            <div>
+              <h3>Municipal web development</h3>
+              <p>I redesigned Siniloan’s municipal website and built request forms and spreadsheet imports for its data management system.</p>
+              {projects.filter(p => p.slug === "municipal-siniloan" || p.slug === "siniloan-data-management").map(p => (
+                <button key={p.slug} type="button" aria-haspopup="dialog" onClick={e => onOpen(p, e.currentTarget)}>
+                  {p.title} <Icon name="next" />
+                </button>
+              ))}
+            </div>
+          </section>
+        </div>
         <div className="about-actions">
           <a className="primary-button" href="#portfolio">
             View projects
@@ -607,7 +649,7 @@ export default function App() {
               <img className="portrait" src={profile.photo} alt={`Portrait of ${profile.name}`} />
               <span className="availability" role="img" aria-label={profile.status} title={profile.status} />
             </div>
-            <div><strong>{profile.name}</strong><span>@{profile.handle}</span></div>
+            <div><strong>{profile.name}</strong><span>@{profile.handle}</span><LocalTime /></div>
           </a>
           <div className="social">
             {profile.socials.map(s => (
@@ -638,7 +680,7 @@ export default function App() {
               <header className="hero">
                 <h1>I build <span>web apps.</span></h1>
                 <a className="primary" href="#contact">Get in touch <Icon name="arrow" /></a>
-                <p>From local government services to farm planning, I build tools that simplify everyday work.</p>
+                <p>I’m Josh. I build tools for local government and agriculture, and automate repetitive work.</p>
               </header>
               <a className="tools" href="#skills">
                 <span className="label">Tools I work with</span>
@@ -710,7 +752,7 @@ export default function App() {
                     {page === "portfolio" && <p>Web apps, automation tools and desktop software.</p>}
                   </div>
                 </header>
-                {page === "about" && <AboutPage />}
+                {page === "about" && <AboutPage onOpen={openProject} />}
                 {page === "skills" && <SkillsPage onOpen={openProject} />}
                 {page === "certificates" && <CertificatesPage />}
                 {page === "portfolio" && <ProjectsPage onOpen={openProject} />}
