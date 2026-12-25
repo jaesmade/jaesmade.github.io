@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { home, type Project } from "../data/portfolio";
+import type { Project } from "../data/portfolio";
 import Icon from "./Icon";
 import "./FeaturedProjects.css";
 
@@ -140,7 +140,7 @@ export default function FeaturedProjects({
                 ? <FeaturedProjectMedia project={project} renderImage={renderImage} />
                 : <div className="home-feature-media" />}
               <h3 id={titleId}>{project.title}</h3>
-              <p>{home.summaries[project.title] ?? project.description}</p>
+              <p>{project.summary}</p>
               <button
                 className="text-link home-feature-action"
                 type="button"

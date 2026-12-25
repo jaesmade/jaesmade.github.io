@@ -85,11 +85,8 @@ test("project filtering and keyboard tabs preserve dialog focus", async ({ page 
   await web.click();
   await expect(web).toHaveAttribute("aria-pressed", "true");
   const choices = page.getByRole("group", { name: "Choose a project" });
-  await expect(choices.getByRole("button", { name: /^Excel Arranger/ })).toHaveCount(0);
-  const skilldis = choices.getByRole("button", { name: /^SkillDis/ });
-  await skilldis.click();
-  await expect(skilldis).toHaveAttribute("aria-pressed", "true");
-  const preview = page.getByRole("region", { name: "SkillDis" });
+  await expect(choices.getByRole("button", { name: /Excel Arranger/ })).toHaveCount(0);
+  const preview = page.getByRole("article", { name: "SkillDis" });
   await expect(preview.getByRole("heading", { name: "SkillDis" })).toBeVisible();
   const trigger = preview.getByRole("button", { name: "View project: SkillDis" });
   await trigger.click();
@@ -112,11 +109,7 @@ test("Excel Arranger shows its app icon and Windows download in both project vie
   const iconPath = /\/excel-arranger-mark\.webp$/;
 
   await page.goto("/#portfolio");
-  const choice = page.getByRole("group", { name: "Choose a project" }).getByRole("button", { name: /^Excel Arranger/ });
-  await expect(choice.locator("img.project-brand-icon")).toHaveAttribute("src", iconPath);
-  await choice.click();
-
-  const preview = page.getByRole("region", { name: "Excel Arranger" });
+  const preview = page.getByRole("article", { name: "Excel Arranger" });
   const previewIcon = preview.locator("img.project-brand-icon");
   await expect(previewIcon).toHaveAttribute("src", iconPath);
   await expect.poll(() => previewIcon.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
@@ -131,7 +124,6 @@ test("Excel Arranger shows its app icon and Windows download in both project vie
 
 test("keyboard gallery navigation and nested viewer restore focus", async ({ page }) => {
   await page.goto("/#portfolio");
-  await page.getByRole("group", { name: "Choose a project" }).getByRole("button", { name: /^SkillDis/ }).click();
   await page.getByRole("button", { name: "View project: SkillDis" }).click();
   const dialog = page.getByRole("dialog", { name: "SkillDis" });
   const gallery = dialog.getByRole("region", { name: "SkillDis screenshots" });
@@ -151,7 +143,6 @@ test("keyboard gallery navigation and nested viewer restore focus", async ({ pag
 
 test("project gallery keeps its screenshot position when switching tabs", async ({ page }) => {
   await page.goto("/#portfolio");
-  await page.getByRole("group", { name: "Choose a project" }).getByRole("button", { name: /^SkillDis/ }).click();
   await page.getByRole("button", { name: "View project: SkillDis" }).click();
   const dialog = page.getByRole("dialog", { name: "SkillDis" });
   const gallery = dialog.getByRole("region", { name: "SkillDis screenshots" });
@@ -229,4 +220,22 @@ test("featured screenshot keeps its error visible after the placeholder loads", 
   await expect.poll(() => placeholder.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   await expect(slide.getByText("Screenshot unavailable")).toBeVisible();
   await expect(placeholder).toBeVisible();
+});
+
+test("search and technology filters work with project links and history", async ({ page }) => {
+  await page.goto("/#portfolio");
+  await page.getByLabel("Technology", { exact: true }).selectOption("Python");
+  await expect(page.getByRole("article")).toHaveCount(3);
+  await page.getByRole("searchbox").fill("fish");
+  await expect(page.getByRole("article")).toHaveCount(1);
+  await page.getByRole("button", { name: "View project: HITOVEST" }).click();
+  await expect(page).toHaveURL(/#portfolio\/hitovest$/);
+  await page.goBack();
+  await expect(page.getByRole("searchbox")).toHaveValue("fish");
+  await page.goForward();
+  await expect(page.getByRole("dialog", { name: "HITOVEST" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("dialog", { name: "HITOVEST" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/#portfolio$/);
 });

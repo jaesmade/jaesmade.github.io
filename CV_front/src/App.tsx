@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import Icon from "./components/Icon";
 import desk from "./assets/desk.svg";
 import medal from "./assets/medal.svg";
@@ -7,6 +7,7 @@ import ToolboxIcon from "./components/ToolboxIcon";
 import ScreenshotViewer from "./components/ScreenshotViewer";
 import FeaturedProjects from "./components/FeaturedProjects";
 import "./index.css";
+import "./gallery.css";
 const projects = [...catalog].sort((a, b) => Number(b.category === "Web") - Number(a.category === "Web"));
 const featuredProjects = home.featuredProjects.map(title => projects.find(p => p.title === title)).filter(p => !!p);
 const liveSite = projects.find(p => p.title === "Municipal Siniloan Website");
@@ -28,10 +29,12 @@ const projectIcons: Record<string, string> = {
   "Municipal Siniloan Website": "web",
 };
 const getPage = (): Page => {
-  const hash = location.hash.slice(1);
+  const hash = location.hash.slice(1).split("/")[0];
   if (hash === "resume") return "about";
   return pages.includes(hash as Page) ? (hash as Page) : "home";
 };
+const projectFromUrl = () => projects.find(p => location.hash === "#portfolio/" + p.slug) ?? null;
+
 function SocialIcon({ name }: { name: string }) {
   const paths: Record<string, string> = {
     GitHub: "M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.303-5.467-1.334-5.467-5.931 0-1.31.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.52 11.52 0 0 1 12 6.097c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.119 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.625-5.479 5.922.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z",
@@ -148,6 +151,7 @@ function ProjectGallery({ project }: { project: Project }) {
 }
 function ProjectDialog({ project, onClose }: { project: Project | null; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const [copy, setCopy] = useState("Copy link");
   const bodyRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState<"overview" | "explore">("overview");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -203,6 +207,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             <Icon name="close" />
           </button>
         </header>
+        <div className="project-toolbar">
         <div className="project-dialog-tabs" role="tablist" aria-label="Project information">
           {(["overview", "explore"] as const).map((tab, index) => (
             <button
@@ -230,6 +235,15 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
             </button>
           ))}
         </div>
+        <button className="share-project" type="button" aria-label="Copy project link" onClick={async () => {
+          try {
+            await navigator.clipboard.writeText(location.href);
+            setCopy("Copied");
+          } catch {
+            setCopy("Copy the address bar URL");
+          }
+        }}><Icon name="copy" /><span className={copy === "Copy link" ? "share-label" : "share-feedback"} aria-live="polite">{copy}</span></button>
+        </div>
         <div className="project-dialog-body" ref={bodyRef}>
           <section
             className="project-tabpanel project-overview"
@@ -241,6 +255,11 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
           >
             <ProjectGallery project={project} />
             <div className="project-overview-copy">
+              <h3>Problem</h3>
+              <p>{project.problem}</p>
+              <h3>Solution</h3>
+              <p>{project.description}</p>
+              {project.role && <p><strong>Role</strong> · {project.role}</p>}
               {project.contribution && <>
                 <h3>My contribution</h3>
                 <p>{project.contribution}</p>
@@ -248,10 +267,6 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
               {project.approach && <>
                 <h3>Technical approach</h3>
                 <p>{project.approach}</p>
-              </>}
-              {!project.contribution && !project.approach && <>
-                <h3>Overview</h3>
-                <p>{project.description}</p>
               </>}
               <button className="project-details-link" type="button" onClick={() => {
                 setActiveTab("explore");
@@ -325,71 +340,79 @@ function ProjectDialog({ project, onClose }: { project: Project | null; onClose:
     </dialog>
   );
 }
-function ProjectPreview({ project, onOpen }: {
-  project: Project;
-  onOpen: (project: Project, trigger: HTMLButtonElement) => void;
-}) {
+type OpenProject = (project: Project, trigger: HTMLButtonElement) => void;
+
+function ProjectCard({ project, onOpen }: { project: Project; onOpen: OpenProject }) {
   return (
-    <section className="project-preview" id="project-preview" aria-labelledby="project-preview-title">
-      <div className="project-preview-heading">
-        <span className="project-preview-icon"><ProjectIcon project={project} /></span>
-        <div>
-          <h2 id="project-preview-title">{project.title}</h2>
-          <p className="project-preview-category">{project.category}</p>
-        </div>
+    <article className="work-card" aria-label={project.title}>
+      <div className="work-shot"><ProjectImage project={project} /></div>
+      <div className="work-copy">
+        <h2><ProjectIcon project={project} />{project.title}</h2>
+        <p>{project.summary}</p>
+        <ul className="project-tech-list" aria-label="Technologies">
+          {project.tech.map(tech => <li key={tech}>{tech}</li>)}
+        </ul>
       </div>
-      <div className="project-preview-media">
-        <ProjectImage key={project.image} project={project} loading="eager" />
+      <div className="work-actions">
+        <button type="button" className="work-open" aria-haspopup="dialog"
+          aria-label={`View project: ${project.title}`} onClick={e => onOpen(project, e.currentTarget)}>
+          View project <Icon name="next" />
+        </button>
+        {project.download && <a href={project.download.url} title={project.download.label}
+          aria-label={`${project.title}: ${project.download.label}`}><Icon name="download" /></a>}
+        {project.repository && <a href={project.repository.url} target="_blank" rel="noreferrer"
+          aria-label={`${project.title} on GitHub`}><SocialIcon name="GitHub" /> GitHub</a>}
+        {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer"
+          aria-label={`${project.title} live website`}>Live site <Icon name="arrow" /></a>}
       </div>
-      <div className="project-preview-content">
-        <p className="project-preview-description">{project.description}</p>
-        {project.role && <p className="project-preview-role"><strong>My role:</strong> {project.role}</p>}
-        <div className="project-preview-tech">
-          <h3>Tech stack</h3>
-          <ul className="project-tech-list">
-            {project.tech.map((technology) => <li key={technology}>{technology}</li>)}
-          </ul>
-        </div>
-        {(project.repository?.stars || project.repository?.forks) && (
-          <div className="project-preview-stats">
-            {project.repository.stars && <span><Icon name="star" />{project.repository.stars} stars</span>}
-            {project.repository.forks && <span><Icon name="fork" />{project.repository.forks} forks</span>}
-          </div>
-        )}
-        <div className="project-preview-actions">
-          {project.repository && (
-            <a className="secondary-button" href={project.repository.url} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} GitHub repository (opens in a new tab)`}>
-              <SocialIcon name="GitHub" />
-              GitHub
-            </a>
-          )}
-          {project.download && (
-            <a className="secondary-button" href={project.download.url} aria-label={`${project.title}: ${project.download.label}`}>
-              <Icon name="download" />
-              {project.download.label}
-            </a>
-          )}
-          {project.liveUrl && (
-            <a className="secondary-button" href={project.liveUrl} target="_blank" rel="noopener noreferrer" aria-label={`${project.title} live website (opens in a new tab)`}>
-              <Icon name="web" />
-              Live website
-            </a>
-          )}
-          <button
-            className="primary-button project-details-action"
-            type="button"
-            aria-haspopup="dialog"
-            aria-label={`View project: ${project.title}`}
-            onClick={(event) => onOpen(project, event.currentTarget)}
-          >
-            <Icon name="folder" />
-            View project
-          </button>
-        </div>
-      </div>
-    </section>
+    </article>
   );
 }
+
+const technologies = [...new Set(projects.flatMap(p => p.tech))].sort((a,b) => a.localeCompare(b));
+
+function ProjectsPage({ onOpen }: { onOpen: OpenProject }) {
+  const [category, setCategory] = useState("All");
+  const [query, setQuery] = useState("");
+  const [tech, setTech] = useState("");
+  const matches = projects.filter(p =>
+    (!tech || p.tech.includes(tech)) &&
+    [p.title, p.description, p.summary, ...p.tech].some(value => value.toLowerCase().includes(query.toLowerCase().trim()))
+  );
+  const visible = matches.filter(p => category === "All" || p.category === category);
+  const reset = () => { setCategory("All"); setQuery(""); setTech(""); };
+  return (
+    <div className="project-select">
+      <div className="work-filters">
+        <label><Icon name="search" /><input type="search" aria-label="Search projects" placeholder="Search projects" value={query}
+          onChange={e => setQuery(e.target.value)} /></label>
+        <select aria-label="Technology" value={tech} onChange={e => setTech(e.target.value)}>
+          <option value="">All technologies</option>
+          {technologies.map(t => <option key={t}>{t}</option>)}
+        </select>
+        <div className="filters" role="group" aria-label="Filter projects">
+          {projectCategories.map(name => (
+            <button type="button" key={name} aria-pressed={category === name} className={category === name ? "selected" : ""}
+              onClick={() => setCategory(name)}>
+              {name}<span className="filter-count">{name === "All" ? matches.length : matches.filter(p => p.category === name).length}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {visible.length ? (
+        <div className="work-grid" role="group" aria-label="Choose a project">
+          {visible.map(p => <ProjectCard key={p.slug} project={p} onOpen={onOpen} />)}
+        </div>
+      ) : (
+        <div className="work-empty" role="status">
+          <p>No projects match those filters.</p>
+          <button type="button" className="secondary-button" onClick={reset}>Clear filters</button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function AboutPage() {
   return (
     <div className="about-grid">
@@ -516,9 +539,7 @@ function CertificatesPage() {
 
 export default function App() {
   const [page, setPage] = useState<Page>(getPage);
-  const [filter, setFilter] = useState("All");
-  const [activeProjectTitle, setActiveProjectTitle] = useState(featuredProjects[0]?.title ?? projects[0]?.title ?? "");
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<Project | null>(projectFromUrl);
   const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
   const mainRef = useRef<HTMLElement>(null);
   const previousPageRef = useRef(page);
@@ -526,18 +547,30 @@ export default function App() {
   const [theme, setTheme] = useState(() => {
     return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
   });
-  const visibleProjects = projects.filter((project) => filter === "All" || project.category === filter);
-  const activeProject = visibleProjects.find((project) => project.title === activeProjectTitle) ?? visibleProjects[0];
-  const openProject = (project: Project, trigger: HTMLButtonElement) => {
+  const openProject: OpenProject = (project, trigger) => {
     projectTriggerRef.current = trigger;
+    history.pushState({ projectOrigin: page }, "", "#portfolio/" + project.slug);
     setSelectedProject(project);
   };
+  const closeProject = () => {
+    if (history.state?.projectOrigin) {
+      history.back();
+    } else {
+      history.replaceState(null, "", "#portfolio");
+      setSelectedProject(null);
+      mainRef.current?.focus({ preventScroll: true });
+    }
+  };
+
   useEffect(() => {
     const update = () => {
       if (location.hash === "#main") return;
-      setSelectedProject(null);
-      setPage(getPage());
-      window.scrollTo(0, 0);
+      const project = projectFromUrl();
+      const next = project && history.state?.projectOrigin || getPage();
+      setSelectedProject(project);
+      setPage(next);
+      if (previousPageRef.current !== next) window.scrollTo(0, 0);
+      else if (!project) projectTriggerRef.current?.focus({ preventScroll: true });
     };
     window.addEventListener("hashchange", update);
     return () => window.removeEventListener("hashchange", update);
@@ -551,10 +584,10 @@ export default function App() {
     }
   }, [theme]);
   useEffect(() => {
-    document.title = `${profile.name} — ${page === "home" ? "Developer portfolio" : pageLabels[page]}`;
+    document.title = `${profile.name} — ${selectedProject?.title ?? (page === "home" ? "Developer portfolio" : pageLabels[page])}`;
     if (previousPageRef.current !== page) mainRef.current?.focus({ preventScroll: true });
     previousPageRef.current = page;
-  }, [page]);
+  }, [page, selectedProject]);
   useEffect(() => {
     if (copyState === "idle") return;
     const timeout = window.setTimeout(() => setCopyState("idle"), 5000);
@@ -680,50 +713,7 @@ export default function App() {
                 {page === "about" && <AboutPage />}
                 {page === "skills" && <SkillsPage />}
                 {page === "certificates" && <CertificatesPage />}
-                {page === "portfolio" && (
-                  <div className="project-select">
-                    <div className="filters" role="group" aria-label="Filter projects">
-                      {projectCategories.map((category) => (
-                        <button
-                          type="button"
-                          aria-pressed={filter === category}
-                          className={filter === category ? "selected" : ""}
-                          onClick={() => {
-                            setFilter(category);
-                            const matches = projects.filter((project) => category === "All" || project.category === category);
-                            if (!matches.some((project) => project.title === activeProjectTitle)) {
-                              setActiveProjectTitle(matches[0]?.title ?? "");
-                            }
-                          }}
-                          key={category}
-                        >
-                          {category}
-                          <span className="filter-count">{category === "All" ? projects.length : projects.filter((project) => project.category === category).length}</span>
-                        </button>
-                      ))}
-                    </div>
-                    <div className="project-browser" role="group" aria-label="Choose a project" style={{ "--project-count": Math.max(visibleProjects.length, 1), "--project-span": visibleProjects.length + 1 } as CSSProperties}>
-                      {visibleProjects.map((project, index) => (
-                        <Fragment key={project.title}>
-                          <button
-                            className={`project-choice${activeProject === project ? " is-selected" : ""}`}
-                            type="button"
-                            aria-pressed={activeProject === project}
-                            aria-controls="project-preview"
-                            style={{ "--project-row": index + 1 } as CSSProperties}
-                            onClick={() => setActiveProjectTitle(project.title)}
-                          >
-                            <ProjectIcon project={project} />
-                            <span className="project-choice-title">{project.title}</span>
-                            <span className="project-choice-category">{project.category}</span>
-                          </button>
-                          {activeProject === project && <ProjectPreview project={project} onOpen={openProject} />}
-                        </Fragment>
-                      ))}
-                    </div>
-                    {!activeProject && <p className="project-empty" role="status">No projects in this category.</p>}
-                  </div>
-                )}
+                {page === "portfolio" && <ProjectsPage onOpen={openProject} />}
                 {page === "contact" && (
                   <div className="contact-panel">
                     <p>
@@ -767,12 +757,7 @@ export default function App() {
       <ProjectDialog
         key={selectedProject?.title ?? "closed"}
         project={selectedProject}
-        onClose={() => {
-          setSelectedProject(null);
-          requestAnimationFrame(() => {
-            if (projectTriggerRef.current?.isConnected) projectTriggerRef.current.focus();
-          });
-        }}
+        onClose={closeProject}
       />
     </>
   );

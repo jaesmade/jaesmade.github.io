@@ -1,5 +1,6 @@
 export default function Icon({ name }: { name: string }) {
   const paths: Record<string, string> = {
+    search: "M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0Zm-2 6 6 6",
     skills: "M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5",
     arrow: "M5 19 19 5M6 5h13v13",
     grid: "M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z",

@@ -101,6 +101,9 @@ export const profile = {
   ] as Certificate[],
 };
 export type Project = {
+  slug: string;
+  summary: string;
+  problem: string;
   title: string;
   image: string;
   imageAlt: string;
@@ -127,6 +130,9 @@ export type Project = {
 // Optional repository counts appear in the project summary. Never invent links.
 export const projects: Project[] = [
   {
+    slug: "excel-arranger",
+    summary: "Combine spreadsheets, review duplicates and split records into worksheets.",
+    problem: "Inconsistent names and repeated records make merging workbooks error-prone.",
     title: "Excel Arranger",
     image: "projects/excel-workbook-splitter/01-workbook-splitter.webp",
     imageAlt: "Excel Arranger workspace showing imported workbooks, grouping columns, and detected groups",
@@ -177,6 +183,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "screen-assistant",
+    summary: "Turn a screen capture into a question for a desktop study coach.",
+    problem: "Retyping questions from screenshots interrupts a study session.",
     title: "Screen Assistant (Study Desk)",
     image: "projects/screen-assistant/01-study-desk.webp",
     imageAlt: "Study Desk initial workspace with question input, screen capture controls, and study-coach panel",
@@ -229,6 +238,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "gaylingua",
+    summary: "Translate phrases and practice Swardspeak through quizzes and matching games.",
+    problem: "Learners need a way to look up unfamiliar phrases and practice them offline.",
     title: "Gaylingua",
     image: "projects/gaylingua/01-translate.webp",
     imageAlt: "Gaylingua’s Translate screen showing the daily Swardspeak word and the Filipino and English phrase input",
@@ -255,13 +267,15 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "facebook-media-scraper",
+    summary: "Collect reference videos for the tourism office and organize them by month.",
+    problem: "The tourism office needed to find and organize reference videos by date.",
     title: "Facebook Media Scraper",
     image: "projects/facebook-media-scraper/01-desktop.webp",
     imageAlt: "Facebook Media Downloader desktop app showing Facebook link input, date and media filters, download results, and folder selection",
     category: "Automation",
     description:
       "A Python desktop tool used by the tourism office to download reference videos from other Facebook pages, with date filters, media selection, and downloads organized by month.",
-    contribution: "Used by the tourism office to download reference videos from other Facebook pages.",
     approach: "Tkinter provides the desktop interface, Playwright scans Facebook for accessible media, and yt-dlp handles video downloads. Scanning and downloading run on background threads to keep the interface responsive.",
     tech: ["Python", "Tkinter", "Playwright", "yt-dlp"],
     repository: { url: "https://github.com/jaesmade/facebook-media-scraper" },
@@ -321,6 +335,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "hitovest",
+    summary: "Plan feed, monitor water quality and find suppliers for a catfish farm.",
+    problem: "Farmers need to plan feed as fish grow and spot changing water conditions.",
     title: "HITOVEST",
     image: "projects/hitovest/01-home.webp",
     imageAlt: "HITOVEST homepage introducing its catfish farming tools and supplier network",
@@ -371,6 +388,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "skilldis",
+    summary: "Match job seekers with roles based on skills and accessibility needs.",
+    problem: "A match based on skills alone can miss essential workplace accommodations.",
     title: "SkillDis",
     image: "projects/skilldis/03-pwd-dashboard.webp",
     imageAlt: "SkillDis PWD job seeker dashboard with job recommendations and accessibility tools",
@@ -429,6 +449,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "siniloan-digital-governance",
+    summary: "Manage staff accounts, leave approvals and travel orders in one municipal portal.",
+    problem: "Staff and administrators need to track requests across multiple municipal offices.",
     title: "Siniloan Digital Governance Platform",
     image: "projects/siniloan-digital-governance/01-system-overview.webp",
     imageAlt: "Demo dashboard showing system metrics, module status, and recent activity panels",
@@ -460,6 +483,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "siniloan-data-management",
+    summary: "Review requests, manage TUPAD records and validate spreadsheet imports.",
+    problem: "Municipal staff need to catch duplicate beneficiary records and control access to sensitive datasets.",
     title: "Siniloan Enterprise Data Management",
     image: "projects/siniloan-data-management/01-guest-landing.webp",
     imageAlt: "Siniloan Enterprise Data Management guest page with options to request data or an interview",
@@ -495,6 +521,9 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "municipal-siniloan",
+    summary: "Find municipal services, public documents, offices and local destinations.",
+    problem: "Residents need to locate the right office, requirements and forms before visiting municipal hall.",
     title: "Municipal Siniloan Website",
     image: "projects/siniloan/01-home.webp",
     imageAlt: "Municipality of Siniloan official website homepage with municipal hall and government services",
@@ -553,11 +582,6 @@ export const projects: Project[] = [
 // Homepage editorial choices reference real projects in the portfolio above.
 export const home = {
   featuredProjects: ["HITOVEST", "SkillDis", "Gaylingua"],
-  summaries: {
-    HITOVEST: "Plan feed, monitor water quality and find suppliers for a catfish farm.",
-    SkillDis: "Match job seekers with roles based on skills and accessibility needs.",
-    Gaylingua: "Translate phrases and practice Swardspeak with quizzes and games.",
-  } as Record<string, string>,
   moreProjects: [
     { title: "SkillDis", caption: "Accessible job matching" },
     { title: "Gaylingua", caption: "Swardspeak language learning" },
