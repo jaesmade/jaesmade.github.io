@@ -103,6 +103,27 @@ test("project filtering and keyboard tabs preserve dialog focus", async ({ page 
   await expect(trigger).toBeFocused();
 });
 
+test("ViPlex Wrapper appears under Systems with its editor gallery and source", async ({ page }) => {
+  const repo = "https://github.com/jaesmade/viplex-wrapper";
+  await page.goto("/#portfolio");
+  await page.getByRole("button", { name: /^Systems/ }).click();
+  await page.getByLabel("Technology", { exact: true }).selectOption("C#");
+  const card = page.getByRole("article", { name: "ViPlex Wrapper" });
+  await expect(card.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+  await card.getByRole("button", { name: "View project: ViPlex Wrapper" }).click();
+  await expect(page).toHaveURL(/#portfolio\/viplex-wrapper$/);
+  const dialog = page.getByRole("dialog", { name: "ViPlex Wrapper" });
+  const gallery = dialog.getByRole("region", { name: "ViPlex Wrapper screenshots" });
+  for (const [index, file] of ["01-editor", "02-playback", "03-export"].entries()) {
+    if (index) await gallery.getByRole("button", { name: "Next screenshot" }).click();
+    const image = gallery.getByRole("img");
+    await expect(image).toHaveJSProperty("src", new URL(`projects/viplex-wrapper/${file}.webp`, page.url()).href);
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await dialog.getByRole("tab", { name: "Details & links" }).click();
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+});
+
 test("Excel Arranger shows its app icon and Windows download in both project views", async ({ page }) => {
   const downloadUrl = "https://github.com/jaesmade/Python-Excel-Workbook-Separator-Uniter/releases/latest/download/Excel.Arranger.exe";
   const downloadName = "Excel Arranger: Download for Windows";

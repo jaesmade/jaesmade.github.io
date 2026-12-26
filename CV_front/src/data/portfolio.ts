@@ -220,6 +220,39 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "viplex-wrapper",
+    title: "ViPlex Wrapper",
+    summary: "Preview and schedule USB playlists for a NovaStar T10 portrait display.",
+    problem: "Replacing one poster on a digital sign can leave old files on the USB drive or a playlist that points to missing media.",
+    category: "Systems",
+    image: "projects/viplex-wrapper/01-editor.webp",
+    imageAlt: "ViPlex USB Editor showing a Flower Market poster on a 256 × 768 portrait display",
+    icon: "projects/viplex-wrapper/mark.svg",
+    screenshots: [
+      { src: "projects/viplex-wrapper/01-editor.webp", alt: "Four Garden Weekend posters beside the portrait preview and selected page properties", caption: "Playlist editor" },
+      { src: "projects/viplex-wrapper/02-playback.webp", alt: "Flower Market poster set to display for 12 seconds on Saturdays in November and December", caption: "Playback schedule" },
+      { src: "projects/viplex-wrapper/03-export.webp", alt: "Export review showing four pages, 42 seconds of playback and the Plug and play option selected", caption: "USB export options" },
+    ],
+    description: "ViPlex USB Editor lets Windows users build or edit a playlist, preview each page on a 256 × 768 canvas and export the result to a folder or USB drive.",
+    approach: "The WPF interface handles layout and timing. A separate C# library rebuilds the package, removes unused files and validates the result before writing it.",
+    tech: ["C#", ".NET 10", "WPF", "FFmpeg"],
+    repository: { url: "https://github.com/jaesmade/viplex-wrapper" },
+    details: [
+      {
+        heading: "Schedule a playlist",
+        body: "In the sample playlist, the Flower Market poster runs for 12 seconds on Saturdays. Each page has its own timing, repeat count and schedule. You can reposition images in the preview. The editor uses FFmpeg for video trims and fades.",
+      },
+      {
+        heading: "Prepare a USB drive",
+        body: "Choose whether the player should run the program from USB or copy it to internal storage. The editor saves a local backup before replacing an existing package and can restore it later.",
+      },
+      {
+        heading: "Validation",
+        body: "The package tests cover five reference exports from ViPlex. Playback on a physical NovaStar T10 remains unverified.",
+      },
+    ],
+  },
+  {
     slug: "excel-arranger",
     summary: "Combine spreadsheets, review duplicates and split records into worksheets.",
     problem: "Inconsistent names and repeated records make merging workbooks error-prone.",
