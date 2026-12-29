@@ -246,7 +246,9 @@ test("featured screenshot keeps its error visible after the placeholder loads", 
 test("search and technology filters work with project links and history", async ({ page }) => {
   await page.goto("/#portfolio");
   await page.getByLabel("Technology", { exact: true }).selectOption("Python");
-  await expect(page.getByRole("article")).toHaveCount(4);
+  await expect(page.getByRole("article")).toHaveCount(5);
+  const irrigation = page.getByRole("article", { name: "Arduino Irrigation System" });
+  await expect(irrigation.getByRole("link", { name: /on GitHub/ })).toHaveAttribute("href", "https://github.com/jaesmade/arduino-project");
   await page.getByRole("searchbox").fill("fish");
   await expect(page.getByRole("article")).toHaveCount(1);
   await page.getByRole("button", { name: "View project: HITOVEST" }).click();
@@ -330,7 +332,7 @@ test("skills reveal related projects and restore the selection after closing", a
   const python = page.getByRole("button", { name: "Python", exact: true });
   await python.click();
   const region = page.getByRole("region", { name: "Python projects" });
-  await expect(region.getByRole("article")).toHaveCount(4);
+  await expect(region.getByRole("article")).toHaveCount(5);
   const excel = region.getByRole("button", { name: /View project: Excel/ });
   await excel.click();
   await expect(page).toHaveURL(/#portfolio\/excel-arranger$/);

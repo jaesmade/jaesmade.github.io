@@ -220,6 +220,25 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "arduino-project",
+    title: "Arduino Irrigation System",
+    summary: "Monitor soil moisture and see when the irrigation pump switches on.",
+    problem: "A single sensor reading cannot show how the pump responded as the soil dried out.",
+    category: "Automation",
+    image: "projects/arduino-project/dashboard.webp",
+    imageAlt: "Irrigation dashboard with sample soil moisture readings, pump status and a timestamped activity log",
+    description: "The dashboard shows whether the soil is wet or dry and whether the pump is running. The activity log pairs each soil reading with the pump state at that moment.",
+    approach: "A Python bridge reads Arduino messages over a serial connection and saves the readings as JSON. The JavaScript dashboard checks a PHP endpoint every two seconds and plots recent readings with Chart.js.",
+    tech: ["Arduino", "Python", "JavaScript", "PHP", "Chart.js"],
+    repository: { url: "https://github.com/jaesmade/arduino-project" },
+    details: [
+      {
+        heading: "Reading the dashboard",
+        body: "In this preview, sample readings show the pump switching on during dry periods and off when the sensor reports wet soil. The charts show the last ten readings.",
+      },
+    ],
+  },
+  {
     slug: "viplex-wrapper",
     title: "ViPlex Wrapper",
     summary: "Preview and schedule USB playlists for a NovaStar T10 portrait display.",
