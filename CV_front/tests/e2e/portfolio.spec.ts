@@ -103,6 +103,32 @@ test("project filtering and keyboard tabs preserve dialog focus", async ({ page 
   await expect(trigger).toBeFocused();
 });
 
+test("ERSM shows its sample gallery, Windows beta and source under Systems", async ({ page }) => {
+  const title = "Elden Ring Save Manager (ERSM)";
+  const repo = "https://github.com/jaesmade/elden-ring-save-manager";
+  const download = repo + "/releases/download/v0.4.0-beta.1/ERSM.exe";
+  await page.goto("/#portfolio");
+  await page.getByRole("button", { name: /^Systems/ }).click();
+  await page.getByLabel("Technology", { exact: true }).selectOption("C#");
+  await page.getByRole("searchbox").fill("ersm");
+  const card = page.getByRole("article", { name: title });
+  await expect(card.getByRole("link", { name: /Windows x64 beta/ })).toHaveAttribute("href", download);
+  await expect(card.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+  await card.getByRole("button", { name: "View project: " + title }).click();
+  await expect(page).toHaveURL(/#portfolio\/ersm$/);
+  const dialog = page.getByRole("dialog", { name: title });
+  const gallery = dialog.getByRole("region", { name: title + " screenshots" });
+  for (const [index, file] of ["01-roster", "02-attributes", "03-spirits", "04-map", "05-review"].entries()) {
+    if (index) await gallery.getByRole("button", { name: "Next screenshot" }).click();
+    const image = gallery.getByRole("img");
+    await expect(image).toHaveJSProperty("src", new URL(`projects/ersm/${file}.webp`, page.url()).href);
+    await expect.poll(() => image.evaluate(el => (el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  }
+  await dialog.getByRole("tab", { name: "Details & links" }).click();
+  await expect(dialog.getByRole("link", { name: /Windows x64 beta/ })).toHaveAttribute("href", download);
+  await expect(dialog.getByRole("link", { name: /GitHub/ })).toHaveAttribute("href", repo);
+});
+
 test("ViPlex Wrapper appears under Systems with its editor gallery and source", async ({ page }) => {
   const repo = "https://github.com/jaesmade/viplex-wrapper";
   await page.goto("/#portfolio");

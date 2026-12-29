@@ -239,6 +239,45 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ersm",
+    title: "Elden Ring Save Manager (ERSM)",
+    summary: "Organize Steam save slots and compare character edits before exporting a copy.",
+    problem: "One save can hold ten characters. When names repeat, it’s easy to pick the wrong slot or lose track of edits across several screens.",
+    category: "Systems",
+    image: "projects/ersm/01-roster.webp",
+    imageAlt: "ERSM roster showing character names, levels and playtime for four occupied save slots",
+    icon: "projects/ersm/mark.svg",
+    screenshots: [
+      { src: "projects/ersm/01-roster.webp", alt: "Four sample characters and six empty slots in a local Elden Ring save", caption: "Character roster" },
+      { src: "projects/ersm/02-attributes.webp", alt: "Aria’s current level 9 stats compared with a proposed level 12 build", caption: "Attributes and level" },
+      { src: "projects/ersm/03-spirits.webp", alt: "Legendary Spirit Ashes list with a level three summon added to the draft", caption: "Spirit Ashes" },
+      { src: "projects/ersm/04-map.webp", alt: "West and East Limgrave selected for fog removal in an exported copy", caption: "Map visibility" },
+      { src: "projects/ersm/05-review.webp", alt: "Light theme review comparing Aria’s stats and listing all six changes before export", caption: "Review changes" },
+    ],
+    description: "ERSM is an experimental Windows save editor for Elden Ring. Move characters between slots, adjust attributes and equipment, then compare the original character with the draft before saving.",
+    approach: "The WPF interface keeps edits from each tool in one draft. A C# library checks the account, save format and checksums, and detects if the file changed during review.",
+    tech: ["C#", ".NET 10", "WPF"],
+    repository: { url: "https://github.com/jaesmade/elden-ring-save-manager" },
+    download: {
+      url: "https://github.com/jaesmade/elden-ring-save-manager/releases/download/v0.4.0-beta.1/ERSM.exe",
+      label: "Download Windows x64 beta",
+    },
+    details: [
+      {
+        heading: "Manage a roster",
+        body: "Drag a character to an empty slot to move it, or onto another character to swap them. Copy characters between compatible saves from the same Steam account.",
+      },
+      {
+        heading: "Review a character build",
+        body: "The demo uses a sample save. Raising Aria from level 9 to 12 changes her health, focus and stamina. The final review shows those changes alongside a Spirit Ash and two map edits.",
+      },
+      {
+        heading: "Windows beta",
+        body: "This beta edits version 260 PC saves. Use a disposable offline copy and keep a separate backup. Local files and drafts with map or Sites of Grace changes require a new export. In-game verification is still pending.",
+      },
+    ],
+  },
+  {
     slug: "viplex-wrapper",
     title: "ViPlex Wrapper",
     summary: "Preview and schedule USB playlists for a NovaStar T10 portrait display.",

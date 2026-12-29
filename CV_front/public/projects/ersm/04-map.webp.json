@@ -1,0 +1,11 @@
+{
+  "origin": "ERSM local demo, map",
+  "repository": "https://github.com/jaesmade/elden-ring-save-manager",
+  "capturedAt": "2026-12-29T15:43:24.594Z",
+  "viewport": {
+    "width": 1920,
+    "height": 1110
+  },
+  "sampleData": true,
+  "conversion": "WPF view rendered offscreen using the ERSM SampleSave test fixture and a synthetic account. WebP quality 94."
+}
