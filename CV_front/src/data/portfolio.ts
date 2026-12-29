@@ -19,7 +19,7 @@ const skillGroups = [
 export const profile = {
   name: "Josh Andrew Esmade",
   firstName: "Josh",
-  handle: "jaesmade",
+  handle: "smolfeesh",
   photo,
   role: "Developer & Computer Science graduate",
   location: "Philippines",
